@@ -220,6 +220,18 @@ html.gapfix,html.gapfix body{background-color:#150d35}
 .plines div:first-child{border-top:0}.plines span{color:#6b6478}.plines b{text-align:right;color:#150b3c}
 .chip2.cw.m.mid{height:26px;font-size:11px;border-radius:9px;gap:5px;padding:0 8px!important}
 .chips.mini{grid-template-columns:1fr 1fr}
+
+@keyframes zoomIn{0%{opacity:0;transform:scale(.8)}28%{opacity:1}100%{opacity:1;transform:scale(1.07)}}
+.sp{animation:zoomIn 2.8s cubic-bezier(.2,.7,.2,1) both!important}
+.sp span{padding:.04em .16em .08em .12em}
+.ttl b{padding:.06em 18px .08em 8px}
+.next .nm,.tile b,h3,h4{padding-right:.1em}
+.cm{display:block!important;overflow:visible!important}
+.cm .ct{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cp .chatbox{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14px);mask-image:linear-gradient(to bottom,transparent 0,#000 14px)}
+.sws{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.sw{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid rgba(21,11,60,.15)}
+.sw.sel{border-color:#150b3c;box-shadow:0 0 0 3px #fff inset}
 </style>
 </head>
 <body>
@@ -231,7 +243,7 @@ html.gapfix,html.gapfix body{background-color:#150d35}
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '1.7.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '1.8.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -276,7 +288,7 @@ const T = {
   days:['Mo','Di','Mi','Do','Fr','Sa','So'], dayfull:['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],
   refreshed:'Aktualisiert', ptrPull:'Zum Aktualisieren ziehen', ptrGo:'Loslassen zum Aktualisieren', ptrBusy:'Aktualisiere …',
   personal:'Persönliche Woche',
-  profile:'Profil', pNotSigned:'Nicht angemeldet (nur lokal)', pMonth:'Diesen Monat', pStreak:'Wochen in Folge', pHours:'Stunden', pFavDay:'Lieblingstag', pFavLoc:'Häufigster Ort', pCrews:'Crews', pCrewMenu:'Crew-Menü', pSettings:'Einstellungen',
+  profile:'Profil', pNotSigned:'Nicht angemeldet (nur lokal)', pMonth:'Diesen Monat', pStreak:'Wochen in Folge', pHours:'Stunden', pFavDay:'Lieblingstag', pFavLoc:'Häufigster Ort', pCrews:'Crews', pCrewMenu:'Crew-Menü', pColor:'Meine Farbe in der Crew', pSettings:'Einstellungen',
   noBlocks:'Du hast noch keine Bausteine. Lege einen neuen an. Sobald du in einer Crew bist, kannst du auch Bausteine der anderen übernehmen.', syncSoon:'Kalender-Sync (in Planung)', presets:'Vorgefertigt', own:'Eigene', archivedH:'Archiviert', delBlock:'Löschen', delBlockQ:n => n ? `Baustein löschen? ${n} Termin${n>1?'e':''} mit diesem Baustein werden ebenfalls entfernt. Alternativ kannst du ihn archivieren.` : 'Baustein löschen?', blockDeleted:'Baustein gelöscht',
   wk:'KW', today:'Heute', tomorrow:'Morgen', stats:'Stats', blocks:'Bausteine', free:'Frei',
   confirmN:n => `✓ ${n} Einheit${n>1?'en':''} bestätigen`,
@@ -316,6 +328,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['1.8.0','29.11.2026',['Crew-Woche: jede Person hat ihre eigene Farbe (im Profil änderbar)','Start-Intro zoomt statt zu drehen','Abgeschnittene Buchstaben und Live-Chat-Anzeige korrigiert']],
    ['1.7.0','29.11.2026',['Profil statt Crew-Symbol oben links: eigene Daten und Statistiken','Crew-Menü listet alle Teilnehmer mit Namen','Crew-Woche passt die Größe der Einträge pro Tag an die Anzahl an']],
    ['1.6.0','28.11.2026',['Startseite: größerer Live-Chat der Crew, gleich große Buttons für Persönliche Woche und Crew-Woche (mit Namen der Teilnehmer), „Erledigt pro Woche“ entfernt','Crew-Woche: kompakte Darstellung für bis zu 10 Personen pro Tag','Lade-Animation beim Aktualisieren']],
    ['1.5.0','28.11.2026',['Crew-Woche als eigene Seite im Design der Wochenansicht, Tipp auf einen Termin öffnet dessen Chat','Zum Aktualisieren nach unten ziehen, Crew-Daten werden zusätzlich automatisch aktualisiert','Workouts verschieben: erst gedrückt halten, dann ziehen','Nach rechts wischen = zurück','Name in der Crew nachträglich änderbar']],
@@ -348,7 +361,7 @@ const T = {
   days:['Mo','Tu','We','Th','Fr','Sa','Su'], dayfull:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
   refreshed:'Updated', ptrPull:'Pull to refresh', ptrGo:'Release to refresh', ptrBusy:'Refreshing …',
   personal:'Personal week',
-  profile:'Profile', pNotSigned:'Not signed in (local only)', pMonth:'This month', pStreak:'Weeks in a row', pHours:'Hours', pFavDay:'Favorite day', pFavLoc:'Top location', pCrews:'Crews', pCrewMenu:'Crew menu', pSettings:'Settings',
+  profile:'Profile', pNotSigned:'Not signed in (local only)', pMonth:'This month', pStreak:'Weeks in a row', pHours:'Hours', pFavDay:'Favorite day', pFavLoc:'Top location', pCrews:'Crews', pCrewMenu:'Crew menu', pColor:'My crew color', pSettings:'Settings',
   noBlocks:'You have no blocks yet. Create a new one. Once you are in a crew you can also adopt blocks from the others.', syncSoon:'Calendar sync (planned)', presets:'Presets', own:'Custom', archivedH:'Archived', delBlock:'Delete', delBlockQ:n => n ? `Delete block? ${n} session${n>1?'s':''} using this block will be removed too. You can archive it instead.` : 'Delete block?', blockDeleted:'Block deleted',
   wk:'Wk', today:'Today', tomorrow:'Tomorrow', stats:'Stats', blocks:'Blocks', free:'Free',
   confirmN:n => `✓ Confirm ${n} session${n>1?'s':''}`,
@@ -388,6 +401,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['1.8.0','29.11.2026',['Crew week: every person has their own color (changeable in the profile)','Intro zooms instead of spinning','Fixed clipped letters and the live chat display']],
    ['1.7.0','29.11.2026',['Profile instead of the crew icon at the top left: your own data and statistics','Crew menu lists all members by name','Crew week adapts entry size per day to the number of entries']],
    ['1.6.0','28.11.2026',['Home: bigger live crew chat, equally sized buttons for Personal week and Crew week (with member names), “Done per week” removed','Crew week: compact layout for up to 10 people per day','Loading animation when refreshing']],
    ['1.5.0','28.11.2026',['Crew week as its own page in the weekly-plan design, tap a session to open its chat','Pull down to refresh, crew data also refreshes automatically','Moving workouts: press and hold first, then drag','Swipe right = back','Display name can be changed later']],
@@ -500,11 +514,12 @@ function openProfile(){
   let streak = 0;
   for (let i = 0; i < 260; i++){ const m = addDays(mondayOf(now), -7*i), n = doneIn(ymd(m), ymd(addDays(m,6))); if (n > 0) streak++; else if (i > 0) break; }
   const top = mode(all.map(e => look(e).name)), fd = mode(all.map(e => wdOf(e.date))), fl = mode(all.map(e => look(e).loc));
-  const nm = myName(), signed = typeof ME !== 'undefined' && ME;
+  const nm = myName(), signed = typeof ME !== 'undefined' && ME, mine = (signed && CREW) ? mcol(ME.uid, (CPLANS || []).find(p => p.uid === ME.uid)) : (/^#[0-9a-fA-F]{6}$/.test(S.settings.myColor || '') ? S.settings.myColor : MPAL[0]);
   const crews = (typeof CREWS !== 'undefined' && CREWS.length) ? CREWS.map(c => esc(c.name || 'Crew') + ' (' + (c.members || []).length + ')').join(', ') : '';
   openSheet(`<div class="prof"><div class="pav">${esc(myInitial())}</div><div><h3 style="margin:0">${esc(nm || t('athlete'))}</h3><p class="hint" style="margin:2px 0 0">${signed ? esc(ME.email || '') : t('pNotSigned')}</p></div></div>
     <div class="ptiles"><div><b>${all.length}</b><small>${t('total')}</small></div><div><b>${month}</b><small>${t('pMonth')}</small></div><div><b>${streak}</b><small>${t('pStreak')}</small></div><div><b>${hours}</b><small>${t('pHours')}</small></div></div>
     ${all.length ? `<div class="plines"><div><span>${t('most')}</span><b>${esc(top || '–')}</b></div><div><span>${t('pFavDay')}</span><b>${fd != null ? T[L()].dayfull[+fd] : '–'}</b></div><div><span>${t('pFavLoc')}</span><b>${esc(fl || '–')}</b></div></div>` : `<p class="hint">${t('statsEmpty')}</p>`}
+    <h4>${t('pColor')}</h4><div class="sws">${MPAL.map(c => `<button class="sw${c.toLowerCase() === mine.toLowerCase() ? ' sel' : ''}" data-act="mycolor" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
     <div class="plines"><div><span>${t('pCrews')}</span><b>${crews || '–'}</b></div></div>
     <div class="btnrow"><button data-act="crew">${t('pCrewMenu')}</button><button data-act="settings">${t('pSettings')}</button></div>
     <div class="btnrow" style="margin-top:8px"><button data-act="stats">${t('stats')}</button><button data-act="close">${t('close')}</button></div>`);
@@ -718,6 +733,7 @@ document.addEventListener('click', ev => {
     
     case 'settings': openSettings(); break;
     case 'profile': openProfile(); break;
+    case 'mycolor': S.settings.myColor = el.dataset.c; save(); openProfile(); publishPlan(); break;
     case 'lang': S.settings.lang = el.dataset.v; save(); applySplash(); render(); openSettings(); break;
     case 'info': openInfo(); break;
     case 'doc': openDoc(el.dataset.k); break;
@@ -883,6 +899,14 @@ let CERR = '', CCHAT = [], homeUnsub = null, homeSubId = null;
 let FB = null, ME = null, PROF = null, CREW = null, cmon = null, crewReady = false, pubT = null, CPLANS = null, chatUnsub = null, CREWS = [], CPALL = {}, CLAST = null;
 const MAXMY = 5;
 const sharing = id => !(S.settings.noShare && S.settings.noShare[id]);
+const MPAL = ['#ff5a4a','#3da5ff','#4be3a3','#ffc53d','#a98aff','#ff6ad5','#ff9a5a','#2fd4d4','#9be34b','#e4e0f0'];
+function mcol(uid, plan){
+  const pick = (ME && uid === ME.uid) ? S.settings.myColor : (plan && plan.color);
+  if (/^#[0-9a-fA-F]{6}$/.test(pick || '')) return pick;
+  let i = CREW ? (CREW.members || []).indexOf(uid) : -1;
+  if (i < 0){ i = 0; String(uid || '').split('').forEach(c => { i += c.charCodeAt(0); }); }
+  return MPAL[i % MPAL.length];
+}
 function setActive(id){ if (id) S.settings.actCrew = id; CREW = CREWS.find(x => x.id === S.settings.actCrew) || CREWS[0] || null; if (CREW) S.settings.actCrew = CREW.id; CPLANS = CREW ? (CPALL[CREW.id] || []) : []; }
 const MAXCREW = 20;
 async function fb(){
@@ -1016,7 +1040,7 @@ async function showCrewWeek(){
     any = true;
     items.sort((a,b) => String(a.x.start).localeCompare(String(b.x.start)));
     h += `<h4>${dn(i)} ${fmtDM(addDays(cmon,i))}</h4>` + items.map(({x, who, me, uid}) =>
-      `<div class="pend" style="border-left:4px solid ${safeColor(x.color)}"><div class="n"><b>${esc(cslim(who))}${me ? ' (' + t('c_you') + ')' : ''}</b><small>${esc(cslim(x.start))} · ${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</small></div><button data-act="cthread" data-t="${esc(thr(uid, x))}" data-title="${esc(cslim(who) + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}" aria-label="${t('c_thread')}">💬</button></div>`).join('');
+      `<div class="pend" style="border-left:4px solid ${mcol(uid)}"><div class="n"><b>${esc(cslim(who))}${me ? ' (' + t('c_you') + ')' : ''}</b><small>${esc(cslim(x.start))} · ${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</small></div><button data-act="cthread" data-t="${esc(thr(uid, x))}" data-title="${esc(cslim(who) + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}" aria-label="${t('c_thread')}">💬</button></div>`).join('');
   }
   if (!any) h += `<p class="hint">${t('c_noPlans')}</p>`;
   h += `<div class="btnrow"><button data-act="cback">${t('back')}</button><button data-act="close">${t('c_cancel')}</button></div>`;
@@ -1039,7 +1063,7 @@ async function publishPlan(){
     const ref = fs.doc(db, 'crews', cr.id, 'plans', ME.uid);
     try {
       if (!sharing(cr.id)) await fs.deleteDoc(ref);
-      else await fs.setDoc(ref, {name: PROF.name, entries, updated: fs.serverTimestamp()});
+      else await fs.setDoc(ref, {name: PROF.name, color: /^#[0-9a-fA-F]{6}$/.test(S.settings.myColor || '') ? S.settings.myColor : null, entries, updated: fs.serverTimestamp()});
     } catch(e){ cerr(e); }
   }
   crewRefresh();
@@ -1115,7 +1139,7 @@ async function crewRefresh(){
 function cacheCrew(){
   try {
     const td = todayStr(), plans = [];
-    (CPLANS || []).forEach(p => { plans.push({uid: p.uid, name: p.name, entries: (ME && p.uid === ME.uid) ? [] : (p.entries || []).filter(x => x && x.date >= td).slice(0, 12)}); });
+    (CPLANS || []).forEach(p => { plans.push({uid: p.uid, name: p.name, color: mcol(p.uid, p), entries: (ME && p.uid === ME.uid) ? [] : (p.entries || []).filter(x => x && x.date >= td).slice(0, 12)}); });
     S.settings.cc = {act: CREW ? CREW.id : null, crews: CREWS.map(x => ({id: x.id, name: x.name, n: (x.members || []).length})), plans, chat: CCHAT};
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch(e){}
@@ -1129,7 +1153,7 @@ function homeChatSub(){
   try {
     homeUnsub = fs.onSnapshot(fs.query(fs.collection(db, 'crews', CREW.id, 'messages'), fs.orderBy('ts', 'desc'), fs.limit(30)), snap => {
       const ms = x => (x.ts && x.ts.toMillis) ? x.ts.toMillis() : Date.now();
-      CCHAT = snap.docs.map(d => d.data({serverTimestamps: 'estimate'})).filter(x => x.thread === 'crew').sort((a, b) => ms(a) - ms(b)).slice(-5).map(m => ({name: cslim(m.name), text: String(m.text || '').slice(0, 120)}));
+      CCHAT = snap.docs.map(d => d.data({serverTimestamps: 'estimate'})).filter(x => x.thread === 'crew').sort((a, b) => ms(a) - ms(b)).slice(-8).map(m => ({name: cslim(m.name), text: String(m.text || '').slice(0, 120)}));
       cacheCrew(); if (page === 'home') render();
     }, e => console.log('snap err', e && e.code));
   } catch(e){}
@@ -1152,14 +1176,14 @@ function renderCrewWeekPage(){
   let h = `<div class="top"><button data-act="cwprev">‹</button><div class="ttl"><b>${t('c_title')} · ${t('wk')} ${wk.w}</b><span>${esc(CREW ? CREW.name || '' : '')} · ${fmtDM(mon)} – ${fmtDM(sun)}</span></div><button data-act="cwnext">›</button></div><div class="days">`;
   for (let i = 0; i < 7; i++){
     const d = addDays(mon, i), ds = ymd(d), items = [];
-    plans.forEach(p => (p.entries || []).filter(x => x && x.date === ds).forEach(x => items.push({x, who: p.name, uid: p.uid})));
+    plans.forEach(p => (p.entries || []).filter(x => x && x.date === ds).forEach(x => items.push({x, who: p.name, uid: p.uid, col: mcol(p.uid, p)})));
     items.sort((a, b) => String(a.x.start).localeCompare(String(b.x.start)));
     const n = items.length, tier = n <= 2 ? 'big' : n <= 4 ? 'mid' : 'mini';
-    const chips = items.map(({x, who, uid}) => {
+    const chips = items.map(({x, who, uid, col}) => {
       const me = ME && uid === ME.uid, nm = cslim(who) + (me ? ' (' + t('c_you') + ')' : '');
       const attrs = `data-act="cthread" data-t="${esc(thr(uid, x))}" data-title="${esc(nm + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}"`;
-      if (tier !== 'big') return `<div class="chip2 cw m ${tier}${me ? ' me' : ''}" style="--c:${safeColor(x.color)}" ${attrs}><span class="w1">${esc(cslim(who))}</span><span class="t1">${esc(cslim(x.start))}</span><span class="w2">${esc(cslim(x.name))}</span></div>`;
-      return `<div class="chip2 cw" style="--c:${safeColor(x.color)}" ${attrs}><b>${esc(nm)}</b><div class="meta"><span class="tm" style="pointer-events:none">${esc(cslim(x.start))}</span><span class="lc">${esc(cslim(x.name))}</span></div></div>`;
+      if (tier !== 'big') return `<div class="chip2 cw m ${tier}${me ? ' me' : ''}" style="--c:${col}" ${attrs}><span class="w1">${esc(cslim(who))}</span><span class="t1">${esc(cslim(x.start))}</span><span class="w2">${esc(cslim(x.name))}</span></div>`;
+      return `<div class="chip2 cw" style="--c:${col}" ${attrs}><b>${esc(nm)}</b><div class="meta"><span class="tm" style="pointer-events:none">${esc(cslim(x.start))}</span><span class="lc">${esc(cslim(x.name))}</span></div></div>`;
     }).join('');
     const wgt = n === 0 ? 0.95 : tier === 'big' ? 1 : tier === 'mid' ? 1.1 : Math.max(1, Math.ceil(n / 2) * 0.42 + 0.3);
     h += `<section class="day ${ds === td ? 'today' : ''}${tier === 'mini' ? ' mini' : ''}" style="flex:${wgt} 1 0"><div class="dl"><b>${dn(i)}</b><small>${fmtDM(d)}</small></div><div class="chips${tier !== 'big' ? ' mini' : ''}">${chips || `<div class="free">${t('free')}</div>`}</div></section>`;
@@ -1183,17 +1207,17 @@ function crewPanel(){
   plans.filter(p => p.uid !== (ME && ME.uid)).forEach(p => (p.entries || []).forEach(x => {
     if (!x || !x.date || !x.start || x.date < td) return;
     const [h, m] = String(x.start).split(':').map(Number), s = parse(x.date); s.setHours(h || 0, m || 0, 0, 0);
-    if (s.getTime() + (x.dur || 60) * 60000 > now) items.push({s: s.getTime(), who: p.name, x});
+    if (s.getTime() + (x.dur || 60) * 60000 > now) items.push({s: s.getTime(), who: p.name, x, col: mcol(p.uid, p)});
   }));
   items.sort((a, b) => a.s - b.s);
-  const rows = items.slice(0, 3).map(({who, x}) => {
+  const rows = items.slice(0, 3).map(({who, x, col}) => {
     const dd = Math.round((parse(x.date) - parse(td)) / 864e5);
     const day = dd === 0 ? t('today') : dd === 1 ? t('tomorrow') : `${dn(wdOf(x.date))} ${fmtDM(parse(x.date))}`;
-    return `<div class="r"><span class="d" style="--c:${safeColor(x.color)}"><b>${esc(cslim(who))}</b> · ${esc(day)} ${esc(cslim(x.start))}</span><span>${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</span></div>`;
+    return `<div class="r"><span class="d" style="--c:${col}"><b>${esc(cslim(who))}</b> · ${esc(day)} ${esc(cslim(x.start))}</span><span>${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</span></div>`;
   }).join('');
   const tabs = crews.length > 1 ? `<div class="ctabs">${crews.map(x => `<button data-act="cact" data-id="${esc(x.id)}" class="${x.id === actId ? 'on' : ''}">${esc(x.name || 'Crew')}</button>`).join('')}</div>` : '';
   const chat = (CREW ? CCHAT : ((cc && cc.chat) || [])) || [];
-  const msgs = chat.length ? chat.map(m => `<div class="cm"><b>${esc(cslim(m.name))}</b>${esc(String(m.text || '').slice(0, 120))}</div>`).join('') : `<div class="cm" style="opacity:.6">${t('c_chatNone')}</div>`;
+  const msgs = chat.length ? chat.map(m => `<div class="cm"><div class="ct"><b>${esc(cslim(m.name))}</b>${esc(String(m.text || '').slice(0, 120))}</div></div>`).join('') : `<div class="cm" style="opacity:.6"><div class="ct">${t('c_chatNone')}</div></div>`;
   const status = CREW ? '' : (CERR ? `<div class="cl" style="color:#ff9a8f;white-space:normal">⚠ ${esc(CERR.slice(0, 50))} <u data-act="hreload">${t('c_retry')}</u></div>` : `<div class="cl" style="opacity:.6">${t('c_loading')}</div>`);
   return `<div class="panel cp"><small>${t('c_title')} · ${esc(cur.name || '')}${nMem ? ' · ' + t('c_members', nMem) : ''}</small>${tabs}<div class="rows">${rows || `<p class="hint" style="color:var(--mut);margin:6px 0 2px">${t('c_homeNone')}</p>`}</div>${status}<div class="chl"><i class="live"></i>${t('c_live')}</div><div class="chatbox" data-act="hchat">${msgs}</div><div class="cbtns">${btn('hchat', t('c_btnChat'), true)}${btn('hmenu', t('c_btnMenu'))}</div></div>`;
 }
