@@ -232,6 +232,11 @@ html.gapfix,html.gapfix body{background-color:#150d35}
 .sws{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
 .sw{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid rgba(21,11,60,.15)}
 .sw.sel{border-color:#150b3c;box-shadow:0 0 0 3px #fff inset}
+
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.grid>div{min-width:0}
+input[type=time],input[type=number]{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;height:44px;display:block;text-align:left}
+input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
+.chip2.cw.m .w2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
 </style>
 </head>
 <body>
@@ -243,7 +248,7 @@ html.gapfix,html.gapfix body{background-color:#150d35}
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '1.8.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '1.8.1', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -328,6 +333,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['1.8.1','29.11.2026',['Crew-Woche zeigt auch den Ort','Formular „Neuer Baustein“: Felder überlappen nicht mehr']],
    ['1.8.0','29.11.2026',['Crew-Woche: jede Person hat ihre eigene Farbe (im Profil änderbar)','Start-Intro zoomt statt zu drehen','Abgeschnittene Buchstaben und Live-Chat-Anzeige korrigiert']],
    ['1.7.0','29.11.2026',['Profil statt Crew-Symbol oben links: eigene Daten und Statistiken','Crew-Menü listet alle Teilnehmer mit Namen','Crew-Woche passt die Größe der Einträge pro Tag an die Anzahl an']],
    ['1.6.0','28.11.2026',['Startseite: größerer Live-Chat der Crew, gleich große Buttons für Persönliche Woche und Crew-Woche (mit Namen der Teilnehmer), „Erledigt pro Woche“ entfernt','Crew-Woche: kompakte Darstellung für bis zu 10 Personen pro Tag','Lade-Animation beim Aktualisieren']],
@@ -401,6 +407,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['1.8.1','29.11.2026',['Crew week also shows the location','New block form: fields no longer overlap']],
    ['1.8.0','29.11.2026',['Crew week: every person has their own color (changeable in the profile)','Intro zooms instead of spinning','Fixed clipped letters and the live chat display']],
    ['1.7.0','29.11.2026',['Profile instead of the crew icon at the top left: your own data and statistics','Crew menu lists all members by name','Crew week adapts entry size per day to the number of entries']],
    ['1.6.0','28.11.2026',['Home: bigger live crew chat, equally sized buttons for Personal week and Crew week (with member names), “Done per week” removed','Crew week: compact layout for up to 10 people per day','Loading animation when refreshing']],
@@ -1182,8 +1189,8 @@ function renderCrewWeekPage(){
     const chips = items.map(({x, who, uid, col}) => {
       const me = ME && uid === ME.uid, nm = cslim(who) + (me ? ' (' + t('c_you') + ')' : '');
       const attrs = `data-act="cthread" data-t="${esc(thr(uid, x))}" data-title="${esc(nm + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}"`;
-      if (tier !== 'big') return `<div class="chip2 cw m ${tier}${me ? ' me' : ''}" style="--c:${col}" ${attrs}><span class="w1">${esc(cslim(who))}</span><span class="t1">${esc(cslim(x.start))}</span><span class="w2">${esc(cslim(x.name))}</span></div>`;
-      return `<div class="chip2 cw" style="--c:${col}" ${attrs}><b>${esc(nm)}</b><div class="meta"><span class="tm" style="pointer-events:none">${esc(cslim(x.start))}</span><span class="lc">${esc(cslim(x.name))}</span></div></div>`;
+      if (tier !== 'big') return `<div class="chip2 cw m ${tier}${me ? ' me' : ''}" style="--c:${col}" ${attrs}><span class="w1">${esc(cslim(who))}</span><span class="t1">${esc(cslim(x.start))}</span><span class="w2">${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</span></div>`;
+      return `<div class="chip2 cw" style="--c:${col}" ${attrs}><b>${esc(nm)}</b><div class="meta"><span class="tm" style="pointer-events:none">${esc(cslim(x.start))}</span><span class="lc">${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</span></div></div>`;
     }).join('');
     const wgt = n === 0 ? 0.95 : tier === 'big' ? 1 : tier === 'mid' ? 1.1 : Math.max(1, Math.ceil(n / 2) * 0.42 + 0.3);
     h += `<section class="day ${ds === td ? 'today' : ''}${tier === 'mini' ? ' mini' : ''}" style="flex:${wgt} 1 0"><div class="dl"><b>${dn(i)}</b><small>${fmtDM(d)}</small></div><div class="chips${tier !== 'big' ? ' mini' : ''}">${chips || `<div class="free">${t('free')}</div>`}</div></section>`;
