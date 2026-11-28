@@ -179,6 +179,31 @@ html.gapfix,html.gapfix body{background-color:#150d35}
 .chip2.cw{cursor:pointer}
 .chip2.ghost{transform:scale(1.07);transition:transform .15s ease}
 #ptr{position:absolute;left:50%;top:calc(max(env(safe-area-inset-top),var(--gt,0px)) + 2px);transform:translate(-50%,-40px);opacity:0;z-index:60;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.04em;pointer-events:none;white-space:nowrap}
+
+.bigrow{display:flex;gap:8px;flex:none}
+.bigrow button{flex:1;min-width:0;padding:11px 8px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.bigrow button b{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.bigrow button small{font-size:10px;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.02em;text-transform:none;font-weight:600}
+.bigrow button.alt{background:linear-gradient(135deg,#ff5a4a,#c63aa8);border-color:transparent}
+.cp .rows{flex:none!important}
+.cp .chl{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);flex:none}
+.live{width:7px;height:7px;border-radius:50%;background:#3be8c8;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(59,232,200,.6)}50%{opacity:.6;box-shadow:0 0 0 5px rgba(59,232,200,0)}}
+.cp .chatbox{flex:1 1 auto;min-height:40px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;margin-top:5px;cursor:pointer}
+.cm{background:rgba(255,255,255,.1);border-radius:12px;padding:5px 10px;font-size:12.5px;line-height:1.25;max-width:94%;align-self:flex-start;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;flex:none}
+.cm b{margin-right:6px;font-weight:800}
+.cm:last-child{background:rgba(255,255,255,.17)}
+.chips.mini{display:grid!important;grid-template-columns:1fr 1fr;gap:2px 4px;align-content:center;align-items:center}
+.day.mini{padding-top:3px;padding-bottom:3px}
+.chip2.cw.m{flex-direction:row!important;align-items:center;gap:4px;padding:0 6px!important;height:16px;min-height:0;border-radius:7px;font-size:9.5px;line-height:1;overflow:hidden;white-space:nowrap}
+.chip2.cw.m .w1{font-weight:800;max-width:38%;overflow:hidden;text-overflow:ellipsis;flex:none}
+.chip2.cw.m .t1{font-weight:700;opacity:.9;flex:none}
+.chip2.cw.m .w2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.chip2.cw.m.me{outline:1px solid rgba(255,255,255,.6)}
+#ptr{display:flex;align-items:center;gap:8px}
+#ptr i{width:13px;height:13px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;display:block;flex:none}
+#ptr.busy i{animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -190,7 +215,7 @@ html.gapfix,html.gapfix body{background-color:#150d35}
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '1.5.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '1.6.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -234,6 +259,7 @@ const T = {
   sp2:'ATHLET', sp3:'Let’s train', athlete:'ATHLET',
   days:['Mo','Di','Mi','Do','Fr','Sa','So'], dayfull:['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],
   refreshed:'Aktualisiert', ptrPull:'Zum Aktualisieren ziehen', ptrGo:'Loslassen zum Aktualisieren', ptrBusy:'Aktualisiere …',
+  personal:'Persönliche Woche',
   noBlocks:'Du hast noch keine Bausteine. Lege einen neuen an. Sobald du in einer Crew bist, kannst du auch Bausteine der anderen übernehmen.', syncSoon:'Kalender-Sync (in Planung)', presets:'Vorgefertigt', own:'Eigene', archivedH:'Archiviert', delBlock:'Löschen', delBlockQ:n => n ? `Baustein löschen? ${n} Termin${n>1?'e':''} mit diesem Baustein werden ebenfalls entfernt. Alternativ kannst du ihn archivieren.` : 'Baustein löschen?', blockDeleted:'Baustein gelöscht',
   wk:'KW', today:'Heute', tomorrow:'Morgen', stats:'Stats', blocks:'Bausteine', free:'Frei',
   confirmN:n => `✓ ${n} Einheit${n>1?'en':''} bestätigen`,
@@ -273,6 +299,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['1.6.0','28.11.2026',['Startseite: größerer Live-Chat der Crew, gleich große Buttons für Persönliche Woche und Crew-Woche (mit Namen der Teilnehmer), „Erledigt pro Woche“ entfernt','Crew-Woche: kompakte Darstellung für bis zu 10 Personen pro Tag','Lade-Animation beim Aktualisieren']],
    ['1.5.0','28.11.2026',['Crew-Woche als eigene Seite im Design der Wochenansicht, Tipp auf einen Termin öffnet dessen Chat','Zum Aktualisieren nach unten ziehen, Crew-Daten werden zusätzlich automatisch aktualisiert','Workouts verschieben: erst gedrückt halten, dann ziehen','Nach rechts wischen = zurück','Name in der Crew nachträglich änderbar']],
    ['1.4.0','27.11.2026',['Startseite: Crew-Bereich mit nächsten Workouts, letzter Chat-Nachricht und Schnellzugriff auf Chat, Crew-Woche und Crew-Menü','Mehrere Crews möglich','Neue Nutzer starten ohne Bausteine und können Bausteine aus ihrer Crew übernehmen','Layout am unteren Rand wird auf dem iPhone selbst repariert']],
    ['1.3.0','27.11.2026',['Chat: Crew-Chat und Chat pro Termin','Crew-Workouts auf der Startseite','Bausteine nach Häufigkeit sortiert, getrennt in Eigene und Vorgefertigte; eigene lassen sich löschen','Platzhalter für den Kalender-Sync','Mehr Zuverlässigkeit beim Layout am unteren Rand auf dem iPhone']],
@@ -302,6 +329,7 @@ const T = {
   sp2:'ATHLETE', sp3:'Let’s train', athlete:'ATHLETE',
   days:['Mo','Tu','We','Th','Fr','Sa','Su'], dayfull:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
   refreshed:'Updated', ptrPull:'Pull to refresh', ptrGo:'Release to refresh', ptrBusy:'Refreshing …',
+  personal:'Personal week',
   noBlocks:'You have no blocks yet. Create a new one. Once you are in a crew you can also adopt blocks from the others.', syncSoon:'Calendar sync (planned)', presets:'Presets', own:'Custom', archivedH:'Archived', delBlock:'Delete', delBlockQ:n => n ? `Delete block? ${n} session${n>1?'s':''} using this block will be removed too. You can archive it instead.` : 'Delete block?', blockDeleted:'Block deleted',
   wk:'Wk', today:'Today', tomorrow:'Tomorrow', stats:'Stats', blocks:'Blocks', free:'Free',
   confirmN:n => `✓ Confirm ${n} session${n>1?'s':''}`,
@@ -341,6 +369,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['1.6.0','28.11.2026',['Home: bigger live crew chat, equally sized buttons for Personal week and Crew week (with member names), “Done per week” removed','Crew week: compact layout for up to 10 people per day','Loading animation when refreshing']],
    ['1.5.0','28.11.2026',['Crew week as its own page in the weekly-plan design, tap a session to open its chat','Pull down to refresh, crew data also refreshes automatically','Moving workouts: press and hold first, then drag','Swipe right = back','Display name can be changed later']],
    ['1.4.0','27.11.2026',['Home: crew area with next workouts, latest chat message and shortcuts to chat, crew week and crew menu','Several crews possible','New users start without blocks and can adopt blocks from their crew','Bottom-edge layout is repaired automatically on iPhone']],
    ['1.3.0','27.11.2026',['Chat: crew chat and chat per session','Crew workouts on the home screen','Blocks sorted by use, split into custom and presets; custom ones can be deleted','Placeholder for calendar sync','More reliable bottom-edge layout on iPhone']],
@@ -447,8 +476,6 @@ function renderHome(){
   const all = S.entries.filter(e => e.done === true && blockOf(e) && blockOf(e).sync);
   const cnt = {}; all.forEach(e => cnt[e.blockId] = (cnt[e.blockId]||0) + 1);
   const topId = Object.keys(cnt).sort((a,b) => cnt[b]-cnt[a])[0], top = topId && S.blocks.find(b => b.id === topId);
-  const weeks = [5,4,3,2,1,0].map(i => { const m = addDays(mon,-7*i); return {w:isoWeek(m).w, n:doneIn(ymd(m), ymd(addDays(m,6))), cur:i===0}; });
-  const mx = Math.max(1, ...weeks.map(x => x.n));
   const ne = nextEntry();
   let card;
   if (ne){
@@ -467,9 +494,8 @@ function renderHome(){
         <div class="tile"><small>${t('most')}</small><b class="sm">${top?esc(top.name):'–'}</b></div>
       </div>
       ${typeof crewPanel === 'function' ? crewPanel() : ''}
-      <div class="panel"><small>${t('perWeek')}</small><div class="bars">${weeks.map(x => `<div class="bc ${x.cur?'cur':''}"><span class="v">${x.n}</span><div class="b" style="height:${Math.round(x.n/mx*100)}%"></div><span class="k">${t('wk')} ${x.w}</span></div>`).join('')}</div></div>
     </div>
-    <button class="primary big-btn" data-act="week">${t('openWeek')}</button>`;
+    <div class="bigrow"><button class="primary" data-act="week"><b>${t('personal')}</b><small>${t('thisWeek')} ${done}/${plan}</small></button>${typeof crewWeekBtn === 'function' ? crewWeekBtn() : ''}</div>`;
 }
 
 /* ---------- Sheets ---------- */
@@ -783,7 +809,7 @@ const TC = {
   c_logout:'Abmelden', c_leave:'Crew verlassen', c_leaveQ:'Crew wirklich verlassen? Dein geteilter Plan wird dort gelöscht.', c_del:'Konto & Daten löschen', c_delQ:'Konto und alle Crew-Daten endgültig löschen? Die Daten auf diesem Gerät bleiben erhalten.',
   c_deleted:'Konto gelöscht', c_left:'Crew verlassen', c_published:'Plan geteilt', c_noPlans:'Noch keine geteilten Pläne in dieser Woche', c_wrongCode:'Code nicht gefunden', c_full:'Die Crew ist voll (max. 20)',
   c_err:'Fehler: ', c_cancel:'Schließen',
-  c_rename:'Namen ändern', c_renamed:'Name geändert', c_retry:'Neu laden', c_btnChat:'💬 Chat', c_btnWeek:'Crew-Woche', c_btnMenu:'Crew', c_start:'Crew starten oder beitreten', c_startHint:'Teile deinen Plan mit Freunden, sieh ihre Workouts und chatte mit ihnen.', c_loading:'Crew wird geladen …', c_fromCrew:'Aus deiner Crew', c_crewUse:n => `${n}× in der Crew`, c_more:'+ Weitere Crew', c_switch:'Deine Crews', c_chatNone:'Noch keine Chat-Nachrichten',
+  c_live:'Live-Chat', c_rename:'Namen ändern', c_renamed:'Name geändert', c_retry:'Neu laden', c_btnChat:'💬 Chat', c_btnWeek:'Crew-Woche', c_btnMenu:'Crew', c_start:'Crew starten oder beitreten', c_startHint:'Teile deinen Plan mit Freunden, sieh ihre Workouts und chatte mit ihnen.', c_loading:'Crew wird geladen …', c_fromCrew:'Aus deiner Crew', c_crewUse:n => `${n}× in der Crew`, c_more:'+ Weitere Crew', c_switch:'Deine Crews', c_chatNone:'Noch keine Chat-Nachrichten',
   c_chat:'Crew-Chat', c_msgPh:'Nachricht …', c_send:'Senden', c_noMsg:'Noch keine Nachrichten', c_delMsg:'Nachricht löschen', c_homeNone:'Noch keine anstehenden Crew-Workouts', c_chatRules:'Bitte respektvoll bleiben. Nachrichten sind für alle in der Crew sichtbar.', c_thread:'Chat zum Termin',
   e_invalid_credential:'E-Mail oder Passwort falsch', e_email_already_in_use:'Diese E-Mail ist schon registriert', e_weak_password:'Passwort zu kurz (mind. 6 Zeichen)', e_invalid_email:'E-Mail ungültig',
   e_popup_closed_by_user:'Anmeldung abgebrochen', e_network_request_failed:'Keine Verbindung', e_permission_denied:'Keine Berechtigung', e_requires_recent_login:'Bitte neu anmelden und erneut versuchen',
@@ -805,14 +831,14 @@ const TC = {
   c_logout:'Sign out', c_leave:'Leave crew', c_leaveQ:'Really leave the crew? Your shared plan will be deleted there.', c_del:'Delete account & data', c_delQ:'Permanently delete your account and all crew data? Data on this device is kept.',
   c_deleted:'Account deleted', c_left:'Left the crew', c_published:'Plan shared', c_noPlans:'No shared plans this week yet', c_wrongCode:'Code not found', c_full:'The crew is full (max. 20)',
   c_err:'Error: ', c_cancel:'Close',
-  c_rename:'Change name', c_renamed:'Name changed', c_retry:'Retry', c_btnChat:'💬 Chat', c_btnWeek:'Crew week', c_btnMenu:'Crew', c_start:'Start or join a crew', c_startHint:'Share your plan with friends, see their workouts and chat with them.', c_loading:'Loading crew …', c_fromCrew:'From your crew', c_crewUse:n => `${n}× in the crew`, c_more:'+ Another crew', c_switch:'Your crews', c_chatNone:'No chat messages yet',
+  c_live:'Live chat', c_rename:'Change name', c_renamed:'Name changed', c_retry:'Retry', c_btnChat:'💬 Chat', c_btnWeek:'Crew week', c_btnMenu:'Crew', c_start:'Start or join a crew', c_startHint:'Share your plan with friends, see their workouts and chat with them.', c_loading:'Loading crew …', c_fromCrew:'From your crew', c_crewUse:n => `${n}× in the crew`, c_more:'+ Another crew', c_switch:'Your crews', c_chatNone:'No chat messages yet',
   c_chat:'Crew chat', c_msgPh:'Message …', c_send:'Send', c_noMsg:'No messages yet', c_delMsg:'Delete message', c_homeNone:'No upcoming crew workouts yet', c_chatRules:'Please stay respectful. Messages are visible to everyone in the crew.', c_thread:'Session chat',
   e_invalid_credential:'Wrong email or password', e_email_already_in_use:'This email is already registered', e_weak_password:'Password too short (min. 6 characters)', e_invalid_email:'Invalid email',
   e_popup_closed_by_user:'Sign-in cancelled', e_network_request_failed:'No connection', e_permission_denied:'Not allowed', e_requires_recent_login:'Please sign in again and retry',
   e_operation_not_allowed:'This sign-in method is not enabled', e_popup_blocked:'Popup blocked. Use email and password.', e_too_many_requests:'Too many attempts. Try again later.', e_unauthorized_domain:'Domain not authorised'
  }
 };
-let CERR = '';
+let CERR = '', CCHAT = [], homeUnsub = null, homeSubId = null;
 let FB = null, ME = null, PROF = null, CREW = null, cmon = null, crewReady = false, pubT = null, CPLANS = null, chatUnsub = null, CREWS = [], CPALL = {}, CLAST = null;
 const MAXMY = 5;
 const sharing = id => !(S.settings.noShare && S.settings.noShare[id]);
@@ -1029,41 +1055,68 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target
 
 /* ---- Startseiten-Panel ---- */
 async function crewRefresh(){
-  if (!(FB && ME && CREWS.length)){ if (crewReady){ delete S.settings.cc; CLAST = null; CPLANS = []; if (page === 'home') render(); } return; }
+  if (!(FB && ME && CREWS.length)){ if (crewReady){ delete S.settings.cc; CLAST = null; CCHAT = []; CPLANS = []; homeChatSub(); if (page === 'home') render(); } return; }
   const {fs, db} = FB;
   await Promise.all(CREWS.map(async cr => {
     try { const q = await fs.getDocs(fs.collection(db, 'crews', cr.id, 'plans')); CPALL[cr.id] = q.docs.map(d => Object.assign({uid: d.id}, d.data())); } catch(e){}
   }));
   setActive();
-  CLAST = null;
-  if (CREW){
-    try {
-      const q = await fs.getDocs(fs.query(fs.collection(db, 'crews', CREW.id, 'messages'), fs.orderBy('ts', 'desc'), fs.limit(15)));
-      const m = q.docs.map(d => d.data()).find(x => x.thread === 'crew');
-      if (m) CLAST = {name: cslim(m.name), text: String(m.text || '').slice(0, 90)};
-    } catch(e){}
-  }
+  cacheCrew(); homeChatSub();
+  if (page === 'home' || page === 'cweek') render();
+}
+function cacheCrew(){
   try {
     const td = todayStr(), plans = [];
-    (CPLANS || []).forEach(p => { if (ME && p.uid === ME.uid) return; plans.push({uid: p.uid, name: p.name, entries: (p.entries || []).filter(x => x && x.date >= td).slice(0, 12)}); });
-    S.settings.cc = {act: CREW ? CREW.id : null, crews: CREWS.map(x => ({id: x.id, name: x.name, n: (x.members || []).length})), plans, last: CLAST};
+    (CPLANS || []).forEach(p => { plans.push({uid: p.uid, name: p.name, entries: (ME && p.uid === ME.uid) ? [] : (p.entries || []).filter(x => x && x.date >= td).slice(0, 12)}); });
+    S.settings.cc = {act: CREW ? CREW.id : null, crews: CREWS.map(x => ({id: x.id, name: x.name, n: (x.members || []).length})), plans, chat: CCHAT};
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch(e){}
-  if (page === 'home' || page === 'cweek') render();
+}
+function homeChatSub(){
+  if (!(FB && ME && CREW)){ if (homeUnsub){ try { homeUnsub(); } catch(e){} homeUnsub = null; homeSubId = null; CCHAT = []; } return; }
+  if (homeSubId === CREW.id) return;
+  if (homeUnsub){ try { homeUnsub(); } catch(e){} }
+  homeSubId = CREW.id;
+  const {fs, db} = FB;
+  try {
+    homeUnsub = fs.onSnapshot(fs.query(fs.collection(db, 'crews', CREW.id, 'messages'), fs.orderBy('ts', 'desc'), fs.limit(30)), snap => {
+      const ms = x => (x.ts && x.ts.toMillis) ? x.ts.toMillis() : Date.now();
+      CCHAT = snap.docs.map(d => d.data({serverTimestamps: 'estimate'})).filter(x => x.thread === 'crew').sort((a, b) => ms(a) - ms(b)).slice(-5).map(m => ({name: cslim(m.name), text: String(m.text || '').slice(0, 120)}));
+      cacheCrew(); if (page === 'home') render();
+    }, e => console.log('snap err', e && e.code));
+  } catch(e){}
+}
+function crewNames(){
+  const arr = CREW ? (CPLANS || []) : ((S.settings.cc && S.settings.cc.plans) || []);
+  const names = arr.map(p => cslim(p.name)).filter(Boolean);
+  const n = CREW ? (CREW.members || []).length : (((S.settings.cc && S.settings.cc.crews) || []).find(x => x.id === (S.settings.cc && S.settings.cc.act)) || {}).n || names.length;
+  const shown = names.slice(0, 4).join(', ');
+  return shown + (n > names.slice(0, 4).length ? (shown ? ' +' : '') + (n - Math.min(4, names.length)) : '');
+}
+function crewWeekBtn(){
+  const known = CREW || ((S.settings.cc && S.settings.cc.crews) || []).length;
+  if (!S.settings.crewOn || !known) return '';
+  return `<button class="primary alt" data-act="hweek"><b>${t('c_btnWeek')}</b><small>${esc(crewNames() || '…')}</small></button>`;
 }
 function renderCrewWeekPage(){
   cmon = cmon || mondayOf(new Date());
   const mon = cmon, sun = addDays(mon, 6), wk = isoWeek(mon), td = todayStr(), plans = CPLANS || [];
   let h = `<div class="top"><button data-act="cwprev">‹</button><div class="ttl"><b>${t('c_title')} · ${t('wk')} ${wk.w}</b><span>${esc(CREW ? CREW.name || '' : '')} · ${fmtDM(mon)} – ${fmtDMY(sun)}</span></div><button data-act="cwnext">›</button></div><div class="days">`;
+  let maxN = 0;
+  for (let i = 0; i < 7; i++){ const dsx = ymd(addDays(mon, i)); maxN = Math.max(maxN, plans.reduce((a, p) => a + (p.entries || []).filter(x => x && x.date === dsx).length, 0)); }
   for (let i = 0; i < 7; i++){
     const d = addDays(mon, i), ds = ymd(d), items = [];
     plans.forEach(p => (p.entries || []).filter(x => x && x.date === ds).forEach(x => items.push({x, who: p.name, uid: p.uid})));
     items.sort((a, b) => String(a.x.start).localeCompare(String(b.x.start)));
+    const n = items.length, mini = n > 0 && maxN > 2;
     const chips = items.map(({x, who, uid}) => {
       const me = ME && uid === ME.uid, nm = cslim(who) + (me ? ' (' + t('c_you') + ')' : '');
-      return `<div class="chip2 cw" style="--c:${safeColor(x.color)}" data-act="cthread" data-t="${esc(thr(uid, x))}" data-title="${esc(nm + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}"><b>${esc(nm)}</b><div class="meta"><span class="tm" style="pointer-events:none">${esc(cslim(x.start))}</span><span class="lc">${esc(cslim(x.name))}</span></div></div>`;
+      const attrs = `data-act="cthread" data-t="${esc(thr(uid, x))}" data-title="${esc(nm + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}"`;
+      if (mini) return `<div class="chip2 cw m${me ? ' me' : ''}" style="--c:${safeColor(x.color)}" ${attrs}><span class="w1">${esc(cslim(who))}</span><span class="t1">${esc(cslim(x.start))}</span><span class="w2">${esc(cslim(x.name))}</span></div>`;
+      return `<div class="chip2 cw" style="--c:${safeColor(x.color)}" ${attrs}><b>${esc(nm)}</b><div class="meta"><span class="tm" style="pointer-events:none">${esc(cslim(x.start))}</span><span class="lc">${esc(cslim(x.name))}</span></div></div>`;
     }).join('');
-    h += `<section class="day ${ds === td ? 'today' : ''}"><div class="dl"><b>${dn(i)}</b><small>${fmtDM(d)}</small></div><div class="chips">${chips || `<div class="free">${t('free')}</div>`}</div></section>`;
+    const wgt = mini ? Math.max(1, Math.ceil(n / 2) * 0.45 + 0.35) : 1;
+    h += `<section class="day ${ds === td ? 'today' : ''}${mini ? ' mini' : ''}" style="flex:${wgt} 1 0"><div class="dl"><b>${dn(i)}</b><small>${fmtDM(d)}</small></div><div class="chips${mini ? ' mini' : ''}">${chips || `<div class="free">${t('free')}</div>`}</div></section>`;
   }
   h += `</div><div class="bar" style="grid-template-columns:auto 1fr 1fr 1fr"><button class="ic" data-act="home" aria-label="Home">⌂</button><button data-act="cwthis">${t('today')}</button><button data-act="hchat">${t('c_btnChat')}</button><button data-act="hmenu">${t('c_btnMenu')}</button></div>`;
   $('#app').innerHTML = h;
@@ -1087,15 +1140,16 @@ function crewPanel(){
     if (s.getTime() + (x.dur || 60) * 60000 > now) items.push({s: s.getTime(), who: p.name, x});
   }));
   items.sort((a, b) => a.s - b.s);
-  const rows = items.slice(0, 5).map(({who, x}) => {
+  const rows = items.slice(0, 3).map(({who, x}) => {
     const dd = Math.round((parse(x.date) - parse(td)) / 864e5);
     const day = dd === 0 ? t('today') : dd === 1 ? t('tomorrow') : `${dn(wdOf(x.date))} ${fmtDM(parse(x.date))}`;
     return `<div class="r"><span class="d" style="--c:${safeColor(x.color)}"><b>${esc(cslim(who))}</b> · ${esc(day)} ${esc(cslim(x.start))}</span><span>${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</span></div>`;
   }).join('');
   const tabs = crews.length > 1 ? `<div class="ctabs">${crews.map(x => `<button data-act="cact" data-id="${esc(x.id)}" class="${x.id === actId ? 'on' : ''}">${esc(x.name || 'Crew')}</button>`).join('')}</div>` : '';
-  const lastHtml = last ? `<div class="cl">💬 <b>${esc(cslim(last.name))}:</b> ${esc(String(last.text || '').slice(0, 90))}</div>` : `<div class="cl" style="opacity:.6">💬 ${t('c_chatNone')}</div>`;
+  const chat = (CREW ? CCHAT : ((cc && cc.chat) || [])) || [];
+  const msgs = chat.length ? chat.map(m => `<div class="cm"><b>${esc(cslim(m.name))}</b>${esc(String(m.text || '').slice(0, 120))}</div>`).join('') : `<div class="cm" style="opacity:.6">${t('c_chatNone')}</div>`;
   const status = CREW ? '' : (CERR ? `<div class="cl" style="color:#ff9a8f;white-space:normal">⚠ ${esc(CERR.slice(0, 50))} <u data-act="hreload">${t('c_retry')}</u></div>` : `<div class="cl" style="opacity:.6">${t('c_loading')}</div>`);
-  return `<div class="panel cp"><small>${t('c_title')} · ${esc(cur.name || '')}${nMem ? ' · ' + t('c_members', nMem) : ''}</small>${tabs}<div class="rows">${rows || `<p class="hint" style="color:var(--mut);margin:6px 0 2px">${t('c_homeNone')}</p>`}</div>${status}${lastHtml}<div class="cbtns">${btn('hchat', t('c_btnChat'), true)}${btn('hweek', t('c_btnWeek'))}${btn('hmenu', t('c_btnMenu'))}</div></div>`;
+  return `<div class="panel cp"><small>${t('c_title')} · ${esc(cur.name || '')}${nMem ? ' · ' + t('c_members', nMem) : ''}</small>${tabs}<div class="rows">${rows || `<p class="hint" style="color:var(--mut);margin:6px 0 2px">${t('c_homeNone')}</p>`}</div>${status}<div class="chl"><i class="live"></i>${t('c_live')}</div><div class="chatbox" data-act="hchat">${msgs}</div><div class="cbtns">${btn('hchat', t('c_btnChat'), true)}${btn('hmenu', t('c_btnMenu'))}</div></div>`;
 }
 function crewBlocks(){
   const g = {};
@@ -1200,14 +1254,14 @@ async function crewAct(a, el){
         if (!confirm(t('c_leaveQ'))) return;
         await leaveCrew(); S.settings.crewOn = CREWS.length > 0; save(); toast(t('c_left')); crewRefresh(); render(); return showCrew();
       case 'clogout':
-        await FB.au.signOut(FB.auth); ME = null; PROF = null; CREW = null; CREWS = []; CPALL = {}; CPLANS = []; CLAST = null; delete S.settings.cc; S.settings.crewOn = false; save(); render(); return loginSheet();
+        await FB.au.signOut(FB.auth); ME = null; PROF = null; CREW = null; CREWS = []; CPALL = {}; CPLANS = []; CLAST = null; CCHAT = []; delete S.settings.cc; homeChatSub(); S.settings.crewOn = false; save(); render(); return loginSheet();
       case 'cdel': {
         if (!confirm(t('c_delQ'))) return;
         const {fs, db} = FB;
         for (const cr of CREWS.slice()) await leaveCrew(cr);
         try { await fs.deleteDoc(fs.doc(db, 'users', ME.uid)); } catch(e){}
         await FB.au.deleteUser(FB.auth.currentUser);
-        ME = null; PROF = null; CREW = null; CREWS = []; CPALL = {}; CPLANS = []; CLAST = null; delete S.settings.cc; S.settings.crewOn = false; save(); render();
+        ME = null; PROF = null; CREW = null; CREWS = []; CPALL = {}; CPLANS = []; CLAST = null; CCHAT = []; delete S.settings.cc; homeChatSub(); S.settings.crewOn = false; save(); render();
         toast(t('c_deleted')); return closeSheet(); }
     }
   } catch(e){ cerr(e); }
@@ -1215,13 +1269,20 @@ async function crewAct(a, el){
 
 /* ---------- Gesten: nach rechts wischen = zurück, nach unten ziehen = aktualisieren ---------- */
 (function(){
-  const ptr = document.createElement('div'); ptr.id = 'ptr'; document.body.appendChild(ptr);
+  const ptr = document.createElement('div'); ptr.id = 'ptr'; ptr.innerHTML = '<i></i><span></span>'; document.body.appendChild(ptr);
+  const ico = ptr.querySelector('i'), lab = ptr.querySelector('span');
   let g = null, busy = false;
-  const setPtr = (dy, txt) => { ptr.textContent = txt; ptr.style.opacity = dy > 8 ? '1' : '0'; ptr.style.transform = `translate(-50%, ${Math.min(dy, 110) * 0.6 - 40}px)`; };
+  const setPtr = (dy, txt, spin) => {
+    lab.textContent = txt; ptr.classList.toggle('busy', !!spin);
+    ptr.style.opacity = dy > 8 ? '1' : '0'; ptr.style.transform = `translate(-50%, ${Math.min(dy, 110) * 0.6 - 40}px)`;
+    ico.style.transform = spin ? '' : `rotate(${Math.min(dy, 110) * 3.2}deg)`;
+  };
   async function refresh(){
-    busy = true; setPtr(70, t('ptrBusy'));
+    busy = true; setPtr(70, t('ptrBusy'), true);
+    const t0 = Date.now();
     try { if (typeof crewReady !== 'undefined' && crewReady) await crewRefresh(); else if (S.settings.crewConsent) await crewStart(); } catch(e){}
-    render(); setPtr(0, ''); busy = false; toast(t('refreshed'), 1500);
+    const wait = 700 - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+    render(); setPtr(0, '', false); busy = false; toast(t('refreshed'), 1500);
   }
   window.appRefresh = refresh;
   document.addEventListener('touchstart', e => {
@@ -1233,20 +1294,20 @@ async function crewAct(a, el){
   document.addEventListener('touchmove', e => {
     if (!g || !g.pull || dragUsed) return;
     const p = e.touches[0], dy = p.clientY - g.y, dx = p.clientX - g.x;
-    if (dy > 10 && Math.abs(dx) < dy * 0.6) setPtr(dy, dy > 85 ? t('ptrGo') : t('ptrPull')); else if (dy <= 10) setPtr(0, '');
+    if (dy > 10 && Math.abs(dx) < dy * 0.6) setPtr(dy, dy > 85 ? t('ptrGo') : t('ptrPull'), false); else if (dy <= 10) setPtr(0, '', false);
   }, {passive: true});
   document.addEventListener('touchend', e => {
     if (!g) return;
     const s2 = g; g = null;
     const p = e.changedTouches[0], dx = p.clientX - s2.x, dy = p.clientY - s2.y;
-    if (dragUsed){ setPtr(0, ''); return; }
+    if (dragUsed){ setPtr(0, '', false); return; }
     if (s2.pull && dy > 85 && Math.abs(dx) < dy * 0.6){ refresh(); return; }
-    setPtr(0, '');
+    setPtr(0, '', false);
     if (dx > 80 && Math.abs(dy) < dx * 0.5 && Date.now() - s2.t < 800 && !sheetOpen() && !(s2.tg.closest && s2.tg.closest('.ctabs, input, select'))){
       if (page !== 'home'){ page = 'home'; render(); }
     }
   }, {passive: true});
-  document.addEventListener('touchcancel', () => { g = null; setPtr(0, ''); }, {passive: true});
+  document.addEventListener('touchcancel', () => { g = null; setPtr(0, '', false); }, {passive: true});
   setInterval(() => { if (!document.hidden && !sheetOpen() && (page === 'home' || page === 'cweek') && typeof crewReady !== 'undefined' && crewReady) crewRefresh(); }, 120000);
 })();
 
