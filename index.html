@@ -237,7 +237,7 @@ html.gapfix,html.gapfix body{background-color:#150d35}
 input[type=time],input[type=number]{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;height:44px;display:block;text-align:left}
 input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
 .chip2.cw.m .w2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
-</style>
+.chip2.cw .lo{font-size:10.5px;opacity:.85;margin-top:1px}.chip2.cw:not(.m){gap:1px;padding-top:4px;padding-bottom:4px}.chip2.cw:not(.m) b{-webkit-line-clamp:1;font-size:13px}.chip2.cw:not(.m) .tm{padding:2px 9px;font-size:12px}.chip2.cw .hd{display:flex;align-items:center;gap:8px;min-width:0}.chip2.cw .hd b{flex:1;min-width:0}.chip2.cw .l2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:11.5px}.chip2.cw:not(.m) .tm{flex:none}</style>
 </head>
 <body>
 <div id="splash"><div class="sp"><i>✦</i><span class="w1">WELCOME</span><span class="w2" id="sp2">ATHLET</span><small id="sp3">Let’s train</small></div></div>
@@ -248,7 +248,7 @@ input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0;min-heigh
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '1.8.1', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '1.8.2', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -333,6 +333,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['1.8.2','29.11.2026',['Crew-Woche: Ort als eigene Zeile im Baustein und im Detail']],
    ['1.8.1','29.11.2026',['Crew-Woche zeigt auch den Ort','Formular „Neuer Baustein“: Felder überlappen nicht mehr']],
    ['1.8.0','29.11.2026',['Crew-Woche: jede Person hat ihre eigene Farbe (im Profil änderbar)','Start-Intro zoomt statt zu drehen','Abgeschnittene Buchstaben und Live-Chat-Anzeige korrigiert']],
    ['1.7.0','29.11.2026',['Profil statt Crew-Symbol oben links: eigene Daten und Statistiken','Crew-Menü listet alle Teilnehmer mit Namen','Crew-Woche passt die Größe der Einträge pro Tag an die Anzahl an']],
@@ -407,6 +408,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['1.8.2','29.11.2026',['Crew week: location on its own line in the block and in the detail view']],
    ['1.8.1','29.11.2026',['Crew week also shows the location','New block form: fields no longer overlap']],
    ['1.8.0','29.11.2026',['Crew week: every person has their own color (changeable in the profile)','Intro zooms instead of spinning','Fixed clipped letters and the live chat display']],
    ['1.7.0','29.11.2026',['Profile instead of the crew icon at the top left: your own data and statistics','Crew menu lists all members by name','Crew week adapts entry size per day to the number of entries']],
@@ -1047,7 +1049,7 @@ async function showCrewWeek(){
     any = true;
     items.sort((a,b) => String(a.x.start).localeCompare(String(b.x.start)));
     h += `<h4>${dn(i)} ${fmtDM(addDays(cmon,i))}</h4>` + items.map(({x, who, me, uid}) =>
-      `<div class="pend" style="border-left:4px solid ${mcol(uid)}"><div class="n"><b>${esc(cslim(who))}${me ? ' (' + t('c_you') + ')' : ''}</b><small>${esc(cslim(x.start))} · ${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</small></div><button data-act="cthread" data-t="${esc(thr(uid, x))}" data-title="${esc(cslim(who) + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}" aria-label="${t('c_thread')}">💬</button></div>`).join('');
+      `<div class="pend" style="border-left:4px solid ${mcol(uid)}"><div class="n"><b>${esc(cslim(who))}${me ? ' (' + t('c_you') + ')' : ''}</b><small>${esc(cslim(x.start))} · ${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</small></div><button data-act="cthread" data-t="${esc(thr(uid, x))}" data-loc="${esc(cslim(x.loc || ''))}" data-title="${esc(cslim(who) + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}" aria-label="${t('c_thread')}">💬</button></div>`).join('');
   }
   if (!any) h += `<p class="hint">${t('c_noPlans')}</p>`;
   h += `<div class="btnrow"><button data-act="cback">${t('back')}</button><button data-act="close">${t('c_cancel')}</button></div>`;
@@ -1097,8 +1099,8 @@ async function leaveCrew(cr){
 /* ---- Chat ---- */
 function chatStop(){ if (chatUnsub){ try { chatUnsub(); } catch(e){} chatUnsub = null; } }
 let chatThread = 'crew';
-function openChat(thread, title, back){
-  openSheet(`<h3>${esc(title)}</h3><p class="hint">${t('c_chatRules')}</p><div id="chatList" class="chatlist"><p class="hint">${t('c_load')}</p></div>
+function openChat(thread, title, back, loc){
+  openSheet(`<h3>${esc(title)}</h3>${loc ? `<p class="hint" style="margin:-4px 0 6px;font-weight:700">📍 ${esc(loc)}</p>` : ''}<p class="hint">${t('c_chatRules')}</p><div id="chatList" class="chatlist"><p class="hint">${t('c_load')}</p></div>
     <div class="chatrow"><input type="text" id="chat-in" maxlength="500" placeholder="${t('c_msgPh')}"><button class="primary" data-act="csend">${t('c_send')}</button></div>
     <div class="btnrow"><button data-act="${back}">${t('back')}</button><button data-act="close">${t('c_cancel')}</button></div>`);
   chatThread = thread;
@@ -1188,11 +1190,11 @@ function renderCrewWeekPage(){
     const n = items.length, tier = n <= 2 ? 'big' : n <= 4 ? 'mid' : 'mini';
     const chips = items.map(({x, who, uid, col}) => {
       const me = ME && uid === ME.uid, nm = cslim(who) + (me ? ' (' + t('c_you') + ')' : '');
-      const attrs = `data-act="cthread" data-t="${esc(thr(uid, x))}" data-title="${esc(nm + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}"`;
+      const attrs = `data-act="cthread" data-t="${esc(thr(uid, x))}" data-loc="${esc(cslim(x.loc || ''))}" data-title="${esc(nm + ' · ' + dn(i) + ' ' + cslim(x.start) + ' ' + cslim(x.name))}"`;
       if (tier !== 'big') return `<div class="chip2 cw m ${tier}${me ? ' me' : ''}" style="--c:${col}" ${attrs}><span class="w1">${esc(cslim(who))}</span><span class="t1">${esc(cslim(x.start))}</span><span class="w2">${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</span></div>`;
-      return `<div class="chip2 cw" style="--c:${col}" ${attrs}><b>${esc(nm)}</b><div class="meta"><span class="tm" style="pointer-events:none">${esc(cslim(x.start))}</span><span class="lc">${esc(cslim(x.name))}${x.loc ? ' · ' + esc(cslim(x.loc)) : ''}</span></div></div>`;
+      return `<div class="chip2 cw" style="--c:${col}" ${attrs}><div class="hd"><b>${esc(nm)}</b><span class="tm" style="pointer-events:none">${esc(cslim(x.start))}</span></div><div class="lc l2">${esc(cslim(x.name))}${x.loc ? ' · 📍 ' + esc(cslim(x.loc)) : ''}</div></div>`;
     }).join('');
-    const wgt = n === 0 ? 0.95 : tier === 'big' ? 1 : tier === 'mid' ? 1.1 : Math.max(1, Math.ceil(n / 2) * 0.42 + 0.3);
+    const wgt = n === 0 ? 0.95 : tier === 'big' ? 1.1 : tier === 'mid' ? 1.1 : Math.max(1, Math.ceil(n / 2) * 0.42 + 0.3);
     h += `<section class="day ${ds === td ? 'today' : ''}${tier === 'mini' ? ' mini' : ''}" style="flex:${wgt} 1 0"><div class="dl"><b>${dn(i)}</b><small>${fmtDM(d)}</small></div><div class="chips${tier !== 'big' ? ' mini' : ''}">${chips || `<div class="free">${t('free')}</div>`}</div></section>`;
   }
   h += `</div><div class="bar" style="grid-template-columns:auto 1fr 1fr 1fr"><button class="ic" data-act="home" aria-label="Home">⌂</button><button data-act="cwthis">${t('today')}</button><button data-act="hchat">${t('c_btnChat')}</button><button data-act="hmenu">${t('c_btnMenu')}</button></div>`;
@@ -1324,7 +1326,7 @@ async function crewAct(a, el){
         S.entries.push({id: uid(), blockId: b.id, date: d.date, start: learnedTime(b.id, wdOf(d.date)), dur: b.dur, done: null});
         save(); closeSheet(); render(); return; }
       case 'cchat': return openChat('crew', t('c_chat'), 'cback');
-      case 'cthread': return openChat(el.dataset.t, el.dataset.title, 'close');
+      case 'cthread': return openChat(el.dataset.t, el.dataset.title, 'close', el.dataset.loc);
       case 'csend': return sendChat();
       case 'cmdel': { const {fs, db} = FB; await fs.deleteDoc(fs.doc(db, 'crews', CREW.id, 'messages', el.dataset.id)); return; }
       case 'cleave':
