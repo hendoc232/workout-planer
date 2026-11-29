@@ -243,6 +243,14 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 .plines button{padding:4px 11px;font-size:13px;margin-left:6px;border-radius:999px;background:#eee7dc;border:1px solid #d9d1c5;color:#150b3c;-webkit-backdrop-filter:none;backdrop-filter:none}
 .plines button.fv{background:#4a2fe0;color:#fff;border-color:transparent;font-weight:700;margin-left:0}
 .plines span{display:flex;align-items:center}
+
+.sec{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);padding:0 6px;flex:none;margin-bottom:-2px}
+.pw{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:10px 18px;text-align:left}
+.pw b{font-size:12px;letter-spacing:.1em;text-transform:uppercase}.pw small{font-size:11px;opacity:.85;font-weight:600}
+.cp{border-color:rgba(139,112,255,.6)!important;background:linear-gradient(180deg,rgba(75,44,184,.28),rgba(21,11,60,.4))}
+.cbtns .wk{flex:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px;background:linear-gradient(135deg,#ff5a4a,#c63aa8);border-color:transparent}
+.cbtns .wk b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.cbtns .wk small{font-size:9.5px;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0;font-weight:600}
 </style>
 </head>
 <body>
@@ -254,7 +262,7 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '1.9.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '1.9.1', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -301,7 +309,7 @@ const T = {
   personal:'Persönliche Woche',
   profile:'Profil', pNotSigned:'Nicht angemeldet (nur lokal)', pMonth:'Diesen Monat', pStreak:'Wochen in Folge', pHours:'Stunden', pFavDay:'Lieblingstag', pFavLoc:'Häufigster Ort', pCrews:'Crews', pCrewMenu:'Crew-Menü', f_title:'Freunde', f_one:'Freund', f_week:n => `Woche von ${n}`, f_none:'Noch keine Freunde. Tippe im Crew-Menü auf den Namen eines Mitglieds, um eine Anfrage zu senden.', f_req:'Anfrage gesendet', f_pending:'angefragt', f_err:'Das hat nicht geklappt', f_noWeek:'Plan nicht verfügbar', f_someone:'Neues Mitglied',
   f_askQ:n => `Freundschaftsanfrage an ${n} senden? Bei Zustimmung seht ihr gegenseitig eure persönliche Woche.`, f_removeQ:n => `Freundschaft mit ${n} beenden?`, f_chipHint:'Tipp: Auf einen Namen tippen = Freundschaftsanfrage senden (🤝 Freund, ⏳ angefragt).',
-  f_shareOn:'Freunde sehen meine Woche', f_shareOff:'Meine Woche für Freunde verborgen', f_hint:'Freunde sehen deine persönliche Woche, solange ihr befreundet seid. Du kannst jederzeit beenden oder das Teilen pausieren.', h_all:'Alle', h_allHint:'Nächste Termine aus allen Crews. Wähle eine Crew für Chat und Crew-Woche.', pColor:'Meine Farbe in der Crew', pSettings:'Einstellungen',
+  f_shareOn:'Freunde sehen meine Woche', f_shareOff:'Meine Woche für Freunde verborgen', f_hint:'Freunde sehen deine persönliche Woche, solange ihr befreundet seid. Du kannst jederzeit beenden oder das Teilen pausieren.', h_all:'Alle', h_personal:'Persönlich', h_allHint:'Nächste Termine aus allen Crews. Wähle eine Crew für Chat und Crew-Woche.', pColor:'Meine Farbe in der Crew', pSettings:'Einstellungen',
   noBlocks:'Du hast noch keine Bausteine. Lege einen neuen an. Sobald du in einer Crew bist, kannst du auch Bausteine der anderen übernehmen.', syncSoon:'Kalender-Sync (in Planung)', presets:'Vorgefertigt', own:'Eigene', archivedH:'Archiviert', delBlock:'Löschen', delBlockQ:n => n ? `Baustein löschen? ${n} Termin${n>1?'e':''} mit diesem Baustein werden ebenfalls entfernt. Alternativ kannst du ihn archivieren.` : 'Baustein löschen?', blockDeleted:'Baustein gelöscht',
   wk:'KW', today:'Heute', tomorrow:'Morgen', stats:'Stats', blocks:'Bausteine', free:'Frei',
   confirmN:n => `✓ ${n} Einheit${n>1?'en':''} bestätigen`,
@@ -341,6 +349,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['1.9.1','29.11.2026',['Startseite in zwei Bereiche geteilt: Persönlich und Crew (mit Chat, Crew-Woche und Menü direkt im Crew-Bereich)']],
    ['1.9.0','29.11.2026',['Freunde: Anfrage an Crew-Mitglieder, nach Zustimmung seht ihr gegenseitig eure persönliche Woche','Startseite: Tab „Alle“ zeigt die nächsten Termine aus allen Crews']],
    ['1.8.2','29.11.2026',['Crew-Woche: Ort als eigene Zeile im Baustein und im Detail']],
    ['1.8.1','29.11.2026',['Crew-Woche zeigt auch den Ort','Formular „Neuer Baustein“: Felder überlappen nicht mehr']],
@@ -379,7 +388,7 @@ const T = {
   personal:'Personal week',
   profile:'Profile', pNotSigned:'Not signed in (local only)', pMonth:'This month', pStreak:'Weeks in a row', pHours:'Hours', pFavDay:'Favorite day', pFavLoc:'Top location', pCrews:'Crews', pCrewMenu:'Crew menu', f_title:'Friends', f_one:'Friend', f_week:n => `${n}'s week`, f_none:'No friends yet. In the crew menu, tap a member’s name to send a request.', f_req:'Request sent', f_pending:'requested', f_err:'That did not work', f_noWeek:'Plan not available', f_someone:'New member',
   f_askQ:n => `Send a friend request to ${n}? If accepted, you see each other’s personal week.`, f_removeQ:n => `End friendship with ${n}?`, f_chipHint:'Tip: tap a name to send a friend request (🤝 friend, ⏳ requested).',
-  f_shareOn:'Friends see my week', f_shareOff:'My week hidden from friends', f_hint:'Friends see your personal week while you are friends. You can end it or pause sharing anytime.', h_all:'All', h_allHint:'Next sessions from all crews. Pick a crew for chat and crew week.', pColor:'My crew color', pSettings:'Settings',
+  f_shareOn:'Friends see my week', f_shareOff:'My week hidden from friends', f_hint:'Friends see your personal week while you are friends. You can end it or pause sharing anytime.', h_all:'All', h_personal:'Personal', h_allHint:'Next sessions from all crews. Pick a crew for chat and crew week.', pColor:'My crew color', pSettings:'Settings',
   noBlocks:'You have no blocks yet. Create a new one. Once you are in a crew you can also adopt blocks from the others.', syncSoon:'Calendar sync (planned)', presets:'Presets', own:'Custom', archivedH:'Archived', delBlock:'Delete', delBlockQ:n => n ? `Delete block? ${n} session${n>1?'s':''} using this block will be removed too. You can archive it instead.` : 'Delete block?', blockDeleted:'Block deleted',
   wk:'Wk', today:'Today', tomorrow:'Tomorrow', stats:'Stats', blocks:'Blocks', free:'Free',
   confirmN:n => `✓ Confirm ${n} session${n>1?'s':''}`,
@@ -419,6 +428,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['1.9.1','29.11.2026',['Home split into two areas: Personal and Crew (chat, crew week and menu inside the crew area)']],
    ['1.9.0','29.11.2026',['Friends: send a request to crew members; once accepted you see each other’s personal week','Home: “All” tab shows the next sessions from all crews']],
    ['1.8.2','29.11.2026',['Crew week: location on its own line in the block and in the detail view']],
    ['1.8.1','29.11.2026',['Crew week also shows the location','New block form: fields no longer overlap']],
@@ -568,15 +578,15 @@ function renderHome(){
   }
   const dateLine = L() === 'de' ? `${T.de.dayfull[(now.getDay()+6)%7]} · ${fmtDMY(now)}` : `${T.en.dayfull[(now.getDay()+6)%7]} · ${fmtDMY(now)}`;
   $('#app').innerHTML = `<div class="top"><button class="ic av" data-act="profile" aria-label="${t('profile')}" style="width:42px;height:42px;font-size:16px">${esc(myInitial())}${FR.some(f => f.status === 'pending' && !f.mine) ? '<i class="bdg"></i>' : ''}</button><div class="ttl"><b>${t('athlete')}</b><span>${dateLine}</span></div><button class="ic" data-act="settings" aria-label="Settings" style="width:42px;height:42px;font-size:16px">⚙︎</button></div>
-    <div class="home">${card}
+    <div class="home"><div class="sec">${t('h_personal')}</div>${card}
       <div class="tiles">
         <div class="tile"><small>${t('thisWeek')}</small><b>${done}/${plan}</b><div class="prog"><i style="width:${plan?Math.round(done/plan*100):0}%"></i></div></div>
         <div class="tile"><small>${t('total')}</small><b>${all.length}</b></div>
         <div class="tile"><small>${t('most')}</small><b class="sm">${top?esc(top.name):'–'}</b></div>
       </div>
+      <button class="primary pw" data-act="week"><b>${t('personal')}</b><small>${t('thisWeek')} ${done}/${plan}</small></button>
       ${typeof crewPanel === 'function' ? crewPanel() : ''}
-    </div>
-    <div class="bigrow"><button class="primary" data-act="week"><b>${t('personal')}</b><small>${t('thisWeek')} ${done}/${plan}</small></button>${typeof crewWeekBtn === 'function' ? crewWeekBtn() : ''}</div>`;
+    </div>`;
 }
 
 /* ---------- Sheets ---------- */
@@ -1310,7 +1320,7 @@ function crewPanel(){
   const chat = (CREW ? CCHAT : ((cc && cc.chat) || [])) || [];
   const msgs = chat.length ? chat.map(m => `<div class="cm"><div class="ct"><b>${esc(cslim(m.name))}</b>${esc(String(m.text || '').slice(0, 120))}</div></div>`).join('') : `<div class="cm" style="opacity:.6"><div class="ct">${t('c_chatNone')}</div></div>`;
   const status = CREW ? '' : (CERR ? `<div class="cl" style="color:#ff9a8f;white-space:normal">⚠ ${esc(CERR.slice(0, 50))} <u data-act="hreload">${t('c_retry')}</u></div>` : `<div class="cl" style="opacity:.6">${t('c_loading')}</div>`);
-  return `<div class="panel cp"><small>${t('c_title')} · ${esc(cur.name || '')}${nMem ? ' · ' + t('c_members', nMem) : ''}</small>${tabs}<div class="rows">${rows || `<p class="hint" style="color:var(--mut);margin:6px 0 2px">${t('c_homeNone')}</p>`}</div>${status}${homeAll ? `<div class="chatbox" style="cursor:default"><p class="hint" style="color:var(--mut);margin:0;font-size:12px">${t('h_allHint')}</p></div><div class="cbtns">${btn('hmenu', t('c_btnMenu'), true)}</div>` : `<div class="chl"><i class="live"></i>${t('c_live')}</div><div class="chatbox" data-act="hchat">${msgs}</div><div class="cbtns">${btn('hchat', t('c_btnChat'), true)}${btn('hmenu', t('c_btnMenu'))}</div>`}</div>`;
+  return `<div class="panel cp"><small>${t('c_title')} · ${esc(cur.name || '')}${nMem ? ' · ' + t('c_members', nMem) : ''}</small>${tabs}<div class="rows">${rows || `<p class="hint" style="color:var(--mut);margin:6px 0 2px">${t('c_homeNone')}</p>`}</div>${status}${homeAll ? `<div class="chatbox" style="cursor:default"><p class="hint" style="color:var(--mut);margin:0;font-size:12px">${t('h_allHint')}</p></div><div class="cbtns">${btn('hmenu', t('c_btnMenu'), true)}</div>` : `<div class="chl"><i class="live"></i>${t('c_live')}</div><div class="chatbox" data-act="hchat">${msgs}</div><div class="cbtns">${btn('hchat', t('c_btnChat'), true)}<button class="primary alt wk" data-act="hweek"><b>${t('c_btnWeek')}</b><small>${esc(crewNames() || '…')}</small></button>${btn('hmenu', t('c_btnMenu'))}</div>`}</div>`;
 }
 function crewBlocks(){
   const g = {};
