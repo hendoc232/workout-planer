@@ -251,6 +251,56 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 .cbtns .wk{flex:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px;background:linear-gradient(135deg,#ff5a4a,#c63aa8);border-color:transparent}
 .cbtns .wk b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
 .cbtns .wk small{font-size:9.5px;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0;font-weight:600}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);flex:none;margin:8px 0 8px}
+.seg button{padding:9px 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px!important;background:transparent!important;border-color:transparent!important;color:var(--mut);-webkit-backdrop-filter:none;backdrop-filter:none}
+.seg button.on.p{background:linear-gradient(135deg,#6a4cff,#4a2fe0)!important;color:#fff}
+.seg button.on.c{background:linear-gradient(135deg,#ff5a4a,#c63aa8)!important;color:#fff}
+.nb{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3b30;color:#fff;font:800 11px/17px var(--body,inherit);font-style:normal;text-align:center;box-sizing:border-box;border:2px solid #150b3c;line-height:13px}
+.top button.ic{position:relative}
+.wkb{flex:none;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:10px 12px;text-align:center}
+.wkb b{font-size:12px;letter-spacing:.1em;text-transform:uppercase}.wkb small{font-size:10px;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;font-weight:600}
+.wkb.crew{background:linear-gradient(135deg,#ff5a4a,#c63aa8)!important;border-color:transparent!important}
+.home.c .ctabs{margin-top:0}
+.cpn{flex:none;background:rgba(255,90,74,.08);border:1px solid rgba(255,120,110,.45);border-radius:20px;padding:10px 14px 10px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cpn small{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cpn.inv p{margin:6px 0 8px;font-size:13px;color:var(--mut)}
+.cph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cph .mn{width:34px;height:28px;padding:0;font-size:18px;line-height:1;border-radius:999px;flex:none}
+.cpn .r{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;border-top:1px solid var(--line);margin-top:4px}
+.cpn .rows .r:first-child{margin-top:6px}
+.cpn .r .d{white-space:nowrap;border-left:3px solid var(--c);padding-left:7px}
+.cpn .r span:last-child{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cpn .r.me .d{font-weight:700}
+.cpn .more{margin-top:6px;font-size:11px;font-weight:800;color:var(--mut);text-align:center;cursor:pointer;letter-spacing:.06em}
+.cpn .cl{margin-top:6px;font-size:12px;color:var(--mut)}
+.chcard{flex:none;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:18px;padding:9px 12px 8px;cursor:pointer}
+.chcard .chl{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.chcard .go{margin-left:auto;color:#fff;opacity:.8}
+.chcard .chm{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.chcard .cm{padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font-size:12.5px}
+.chcard .cm .ct{-webkit-line-clamp:1}
+.fstrip{display:flex;gap:12px;overflow-x:auto;flex:none;padding:2px 2px 0;scrollbar-width:none}
+.fstrip::-webkit-scrollbar{display:none}
+.fc{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:50px;padding:0!important;background:transparent!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fc .fa{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:italic 900 17px var(--disp);color:#150b3c}
+.fc.pend .fa{opacity:.55;outline:2px dashed rgba(255,255,255,.5);outline-offset:1px}
+.fc.add .fa{background:rgba(255,255,255,.1);color:#fff;border:1px dashed rgba(255,255,255,.45);font-size:20px;font-style:normal}
+.fc small{font-size:10px;color:var(--mut);max-width:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#drawerBg{position:absolute;inset:0;z-index:12;background:rgba(10,5,35,0);transition:background .25s;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}
+#drawerBg.open{background:rgba(10,5,35,.6)}
+#drawer{width:80%;max-width:310px;height:100%;background:linear-gradient(180deg,#2a1a78,#150b3c 70%);transform:translateX(-102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding:calc(env(safe-area-inset-top) + 18px) 14px 20px;display:flex;flex-direction:column;gap:6px;box-shadow:8px 0 30px rgba(0,0,0,.4);border-radius:0 24px 24px 0}
+#drawerBg.open #drawer{transform:none}
+#drawer button{display:flex;align-items:center;gap:12px;width:100%;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;font-size:15px;font-weight:700;text-align:left;-webkit-backdrop-filter:none;backdrop-filter:none}
+#drawer button em{font-style:normal;width:24px;text-align:center}
+#drawer .dh{margin-bottom:10px;padding:12px;background:rgba(255,255,255,.1)}
+#drawer .dh .pav{width:46px;height:46px;font-size:21px}
+#drawer .dn{display:flex;flex-direction:column;min-width:0}#drawer .dn small{font-size:12px;color:var(--mut);font-weight:500;overflow:hidden;text-overflow:ellipsis}
+#drawer .ver{margin:auto 0 0;text-align:center;font-size:11px;color:var(--mut)}
+.cwf{display:flex;gap:6px;overflow-x:auto;flex:none;padding:2px 0 4px;scrollbar-width:none}.cwf::-webkit-scrollbar{display:none}
+.fchip{flex:none;display:flex;align-items:center;gap:6px;padding:5px 11px;font-size:11.5px;font-weight:700;border-radius:999px!important}
+.fchip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.fchip.off{opacity:.4;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -262,7 +312,7 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '1.9.1', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '2.0.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -309,7 +359,7 @@ const T = {
   personal:'Persönliche Woche',
   profile:'Profil', pNotSigned:'Nicht angemeldet (nur lokal)', pMonth:'Diesen Monat', pStreak:'Wochen in Folge', pHours:'Stunden', pFavDay:'Lieblingstag', pFavLoc:'Häufigster Ort', pCrews:'Crews', pCrewMenu:'Crew-Menü', f_title:'Freunde', f_one:'Freund', f_week:n => `Woche von ${n}`, f_none:'Noch keine Freunde. Tippe im Crew-Menü auf den Namen eines Mitglieds, um eine Anfrage zu senden.', f_req:'Anfrage gesendet', f_pending:'angefragt', f_err:'Das hat nicht geklappt', f_noWeek:'Plan nicht verfügbar', f_someone:'Neues Mitglied',
   f_askQ:n => `Freundschaftsanfrage an ${n} senden? Bei Zustimmung seht ihr gegenseitig eure persönliche Woche.`, f_removeQ:n => `Freundschaft mit ${n} beenden?`, f_chipHint:'Tipp: Auf einen Namen tippen = Freundschaftsanfrage senden (🤝 Freund, ⏳ angefragt).',
-  f_shareOn:'Freunde sehen meine Woche', f_shareOff:'Meine Woche für Freunde verborgen', f_hint:'Freunde sehen deine persönliche Woche, solange ihr befreundet seid. Du kannst jederzeit beenden oder das Teilen pausieren.', h_all:'Alle', h_personal:'Persönlich', h_allHint:'Nächste Termine aus allen Crews. Wähle eine Crew für Chat und Crew-Woche.', pColor:'Meine Farbe in der Crew', pSettings:'Einstellungen',
+  f_shareOn:'Freunde sehen meine Woche', f_shareOff:'Meine Woche für Freunde verborgen', f_hint:'Freunde sehen deine persönliche Woche, solange ihr befreundet seid. Du kannst jederzeit beenden oder das Teilen pausieren.', h_all:'Alle', h_personal:'Persönlich', h_tabP:'Persönlich', h_tabC:'Crew', h_more:'weitere', m_friends:'Freunde', m_crews:'Crews & Crew-Menü', m_settings:'Einstellungen', m_info:'Info & Datenschutz', f_login:'Melde dich über das Crew-Menü an, um Freunde hinzuzufügen.', h_allHint:'Nächste Termine aus allen Crews. Wähle eine Crew für Chat und Crew-Woche.', pColor:'Meine Farbe in der Crew', pSettings:'Einstellungen',
   noBlocks:'Du hast noch keine Bausteine. Lege einen neuen an. Sobald du in einer Crew bist, kannst du auch Bausteine der anderen übernehmen.', syncSoon:'Kalender-Sync (in Planung)', presets:'Vorgefertigt', own:'Eigene', archivedH:'Archiviert', delBlock:'Löschen', delBlockQ:n => n ? `Baustein löschen? ${n} Termin${n>1?'e':''} mit diesem Baustein werden ebenfalls entfernt. Alternativ kannst du ihn archivieren.` : 'Baustein löschen?', blockDeleted:'Baustein gelöscht',
   wk:'KW', today:'Heute', tomorrow:'Morgen', stats:'Stats', blocks:'Bausteine', free:'Frei',
   confirmN:n => `✓ ${n} Einheit${n>1?'en':''} bestätigen`,
@@ -349,6 +399,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['2.0.0','02.12.2026',['Neue Startseite: Umschalter Persönlich | Crew in eigenen Farben','Seitenmenü (☰) mit Freunden, Crews, Statistik, Einstellungen und Info','Freundesleiste auf der Persönlich-Seite','Crew-Seite: nächstes Workout pro Mitglied (auch deins), gleich große Wochen-Buttons, eigener Chat-Baustein','Rote Zahlen für Freundschaftsanfragen und ungelesene Chat-Nachrichten','Crew-Woche: Mitglieder einzeln ein- und ausblenden']],
    ['1.9.1','29.11.2026',['Startseite in zwei Bereiche geteilt: Persönlich und Crew (mit Chat, Crew-Woche und Menü direkt im Crew-Bereich)']],
    ['1.9.0','29.11.2026',['Freunde: Anfrage an Crew-Mitglieder, nach Zustimmung seht ihr gegenseitig eure persönliche Woche','Startseite: Tab „Alle“ zeigt die nächsten Termine aus allen Crews']],
    ['1.8.2','29.11.2026',['Crew-Woche: Ort als eigene Zeile im Baustein und im Detail']],
@@ -388,7 +439,7 @@ const T = {
   personal:'Personal week',
   profile:'Profile', pNotSigned:'Not signed in (local only)', pMonth:'This month', pStreak:'Weeks in a row', pHours:'Hours', pFavDay:'Favorite day', pFavLoc:'Top location', pCrews:'Crews', pCrewMenu:'Crew menu', f_title:'Friends', f_one:'Friend', f_week:n => `${n}'s week`, f_none:'No friends yet. In the crew menu, tap a member’s name to send a request.', f_req:'Request sent', f_pending:'requested', f_err:'That did not work', f_noWeek:'Plan not available', f_someone:'New member',
   f_askQ:n => `Send a friend request to ${n}? If accepted, you see each other’s personal week.`, f_removeQ:n => `End friendship with ${n}?`, f_chipHint:'Tip: tap a name to send a friend request (🤝 friend, ⏳ requested).',
-  f_shareOn:'Friends see my week', f_shareOff:'My week hidden from friends', f_hint:'Friends see your personal week while you are friends. You can end it or pause sharing anytime.', h_all:'All', h_personal:'Personal', h_allHint:'Next sessions from all crews. Pick a crew for chat and crew week.', pColor:'My crew color', pSettings:'Settings',
+  f_shareOn:'Friends see my week', f_shareOff:'My week hidden from friends', f_hint:'Friends see your personal week while you are friends. You can end it or pause sharing anytime.', h_all:'All', h_personal:'Personal', h_tabP:'Personal', h_tabC:'Crew', h_more:'more', m_friends:'Friends', m_crews:'Crews & crew menu', m_settings:'Settings', m_info:'Info & privacy', f_login:'Sign in via the crew menu to add friends.', h_allHint:'Next sessions from all crews. Pick a crew for chat and crew week.', pColor:'My crew color', pSettings:'Settings',
   noBlocks:'You have no blocks yet. Create a new one. Once you are in a crew you can also adopt blocks from the others.', syncSoon:'Calendar sync (planned)', presets:'Presets', own:'Custom', archivedH:'Archived', delBlock:'Delete', delBlockQ:n => n ? `Delete block? ${n} session${n>1?'s':''} using this block will be removed too. You can archive it instead.` : 'Delete block?', blockDeleted:'Block deleted',
   wk:'Wk', today:'Today', tomorrow:'Tomorrow', stats:'Stats', blocks:'Blocks', free:'Free',
   confirmN:n => `✓ Confirm ${n} session${n>1?'s':''}`,
@@ -428,6 +479,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['2.0.0','02.12.2026',['New home: Personal | Crew switch in their own colors','Side menu (☰) with friends, crews, stats, settings and info','Friends strip on the Personal page','Crew page: next workout per member (yours included), equal week buttons, own chat card','Red counters for friend requests and unread chat messages','Crew week: show or hide members individually']],
    ['1.9.1','29.11.2026',['Home split into two areas: Personal and Crew (chat, crew week and menu inside the crew area)']],
    ['1.9.0','29.11.2026',['Friends: send a request to crew members; once accepted you see each other’s personal week','Home: “All” tab shows the next sessions from all crews']],
    ['1.8.2','29.11.2026',['Crew week: location on its own line in the block and in the detail view']],
@@ -537,6 +589,16 @@ const doneIn = (from,to) => S.entries.filter(e => e.date >= from && e.date <= to
 function myName(){ return (typeof PROF !== 'undefined' && PROF && PROF.name) || S.settings.myName || ''; }
 function myInitial(){ const n = myName().trim(); return n ? n[0].toUpperCase() : '👤'; }
 function mode(arr){ const m = {}; arr.forEach(x => { if (x !== '' && x != null) m[x] = (m[x]||0) + 1; }); const k = Object.entries(m).sort((a,b) => b[1]-a[1])[0]; return k ? k[0] : null; }
+function friendsHtml(){
+  const frRow = f => f.status === 'accepted' ? `<div><button class="fv" data-act="ffview" data-u="${esc(f.uid)}">${esc(cslim(f.name))}</button><span><button data-act="frm" data-id="${esc(f.id)}" aria-label="remove">✕</button></span></div>`
+    : f.mine ? `<div><b>${esc(cslim(f.name))}</b><span>${t('f_pending')} <button data-act="frm" data-id="${esc(f.id)}">✕</button></span></div>`
+    : `<div><b>${esc(cslim(f.name))}</b><span><button class="fv" data-act="facc" data-id="${esc(f.id)}">✓</button><button data-act="frm" data-id="${esc(f.id)}">✗</button></span></div>`;
+  const frOn = FR.some(f => f.status === 'accepted');
+  return `<h4>${t('f_title')}</h4>${FR.length ? `<div class="plines">${FR.map(frRow).join('')}</div>` : `<p class="hint">${t('f_none')}</p>`}${frOn ? `<div class="btnrow"><button class="${S.settings.noFriends ? '' : 'primary'}" data-act="fshare">${S.settings.noFriends ? t('f_shareOff') : t('f_shareOn')}</button></div>` : ''}<p class="hint">${t('f_hint')}</p>`;
+}
+function openFriends(){
+  openSheet(`<div class="frs"><h3>${t('f_title')}</h3>${ME ? friendsHtml().replace(/^<h4>[^]*?<\/h4>/, '') : `<p class="hint">${t('f_login')}</p>`}</div><div class="btnrow"><button data-act="close">${t('close')}</button></div>`);
+}
 function openProfile(){
   const now = new Date(), td = todayStr();
   const all = S.entries.filter(e => e.done === true && blockOf(e) && blockOf(e).sync);
@@ -546,11 +608,7 @@ function openProfile(){
   for (let i = 0; i < 260; i++){ const m = addDays(mondayOf(now), -7*i), n = doneIn(ymd(m), ymd(addDays(m,6))); if (n > 0) streak++; else if (i > 0) break; }
   const top = mode(all.map(e => look(e).name)), fd = mode(all.map(e => wdOf(e.date))), fl = mode(all.map(e => look(e).loc));
   const nm = myName(), signed = typeof ME !== 'undefined' && ME, mine = (signed && CREW) ? mcol(ME.uid, (CPLANS || []).find(p => p.uid === ME.uid)) : (/^#[0-9a-fA-F]{6}$/.test(S.settings.myColor || '') ? S.settings.myColor : MPAL[0]);
-  const frRow = f => f.status === 'accepted' ? `<div><button class="fv" data-act="ffview" data-u="${esc(f.uid)}">${esc(cslim(f.name))}</button><span><button data-act="frm" data-id="${esc(f.id)}" aria-label="remove">✕</button></span></div>`
-    : f.mine ? `<div><b>${esc(cslim(f.name))}</b><span>${t('f_pending')} <button data-act="frm" data-id="${esc(f.id)}">✕</button></span></div>`
-    : `<div><b>${esc(cslim(f.name))}</b><span><button class="fv" data-act="facc" data-id="${esc(f.id)}">✓</button><button data-act="frm" data-id="${esc(f.id)}">✗</button></span></div>`;
-  const frOn = FR.some(f => f.status === 'accepted');
-  const frHtml = signed ? `<h4>${t('f_title')}</h4>${FR.length ? `<div class="plines">${FR.map(frRow).join('')}</div>` : `<p class="hint">${t('f_none')}</p>`}${frOn ? `<div class="btnrow"><button class="${S.settings.noFriends ? '' : 'primary'}" data-act="fshare">${S.settings.noFriends ? t('f_shareOff') : t('f_shareOn')}</button></div>` : ''}<p class="hint">${t('f_hint')}</p>` : '';
+  const frHtml = signed ? friendsHtml() : '';
   const crews = (typeof CREWS !== 'undefined' && CREWS.length) ? CREWS.map(c => esc(c.name || 'Crew') + ' (' + (c.members || []).length + ')').join(', ') : '';
   openSheet(`<div class="prof"><div class="pav">${esc(myInitial())}</div><div><h3 style="margin:0">${esc(nm || t('athlete'))}</h3><p class="hint" style="margin:2px 0 0">${signed ? esc(ME.email || '') : t('pNotSigned')}</p></div></div>
     <div class="ptiles"><div><b>${all.length}</b><small>${t('total')}</small></div><div><b>${month}</b><small>${t('pMonth')}</small></div><div><b>${streak}</b><small>${t('pStreak')}</small></div><div><b>${hours}</b><small>${t('pHours')}</small></div></div>
@@ -559,6 +617,69 @@ function openProfile(){
     <div class="plines"><div><span>${t('pCrews')}</span><b>${crews || '–'}</b></div></div>${frHtml}
     <div class="btnrow"><button data-act="crew">${t('pCrewMenu')}</button><button data-act="settings">${t('pSettings')}</button></div>
     <div class="btnrow" style="margin-top:8px"><button data-act="stats">${t('stats')}</button><button data-act="close">${t('close')}</button></div>`);
+}
+function unreadChat(){
+  if (!(CREW && ME)) return 0;
+  const seenM = (S.settings.seen = S.settings.seen || {}), chat = CCHAT || [];
+  if (seenM[CREW.id] === undefined){ if (!chat.length) return 0; seenM[CREW.id] = Math.max(...chat.map(m => m.t || 0)); save(); return 0; }
+  return chat.filter(m => m.uid !== ME.uid && (m.t || 0) > seenM[CREW.id]).length;
+}
+function fcol(uid){ let i = 3; String(uid).split('').forEach(c => { i += c.charCodeAt(0); }); return MPAL[i % MPAL.length]; }
+const nbk = (n, st) => n > 0 ? `<i class="nb"${st ? ` style="${st}"` : ''}>${n > 9 ? '9+' : n}</i>` : '';
+function friendStrip(){
+  if (!ME) return '';
+  const chips = FR.map(f => { const acc = f.status === 'accepted', inc = f.status === 'pending' && !f.mine;
+    return `<button class="fc${acc ? '' : ' pend'}" data-act="${acc ? 'ffview' : 'friends'}" data-u="${esc(f.uid)}"><span class="fa" style="background:${fcol(f.uid)}">${esc((f.name || '?')[0].toUpperCase())}${nbk(inc ? 1 : 0)}</span><small>${esc(cslim(f.name).slice(0, 9))}</small></button>`; }).join('');
+  return `<div class="fstrip">${chips}<button class="fc add" data-act="friends"><span class="fa">＋</span><small>${t('f_title')}</small></button></div>`;
+}
+function openDrawer(){
+  closeDrawer(true);
+  const frReq = FR.filter(f => f.status === 'pending' && !f.mine).length;
+  const d = document.createElement('div'); d.id = 'drawerBg';
+  d.innerHTML = `<div id="drawer"><button class="dh" data-act="profile"><span class="pav">${esc(myInitial())}</span><span class="dn"><b>${esc(myName() || t('athlete'))}</b><small>${ME ? esc(ME.email || '') : t('pNotSigned')}</small></span></button>
+    <button data-act="friends"><em>👥</em>${t('m_friends')}${nbk(frReq, 'position:static;margin-left:auto')}</button>
+    <button data-act="crew"><em>🔥</em>${t('m_crews')}</button>
+    <button data-act="stats"><em>📊</em>${t('stats')}</button>
+    <button data-act="settings"><em>⚙️</em>${t('m_settings')}</button>
+    <button data-act="info"><em>ℹ️</em>${t('m_info')}</button>
+    <p class="ver">Workout v${VERSION}</p></div>`;
+  $('#sheetBg').parentNode.appendChild(d);
+  requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('open')));
+}
+function closeDrawer(now){ const d = document.getElementById('drawerBg'); if (!d) return; if (now) d.remove(); else { d.classList.remove('open'); setTimeout(() => d.remove(), 260); } }
+function crewPage(){
+  const btn = (a, l, p) => `<button ${p ? 'class="primary" ' : ''}data-act="${a}">${l}</button>`;
+  const cc = S.settings.cc || null;
+  const known = CREW ? true : !!(cc && cc.crews && cc.crews.length);
+  if (!S.settings.crewOn && !known) return `<div class="cpn inv"><small>${t('c_title')}</small><p>${t('c_startHint')}</p><div class="cbtns">${btn('crew', t('c_start'), true)}</div></div>`;
+  const crews = CREW ? CREWS.map(x => ({id: x.id, name: x.name})) : (cc && cc.crews) || [];
+  const actId = CREW ? CREW.id : (cc && cc.act) || (crews[0] && crews[0].id);
+  const cur = crews.find(x => x.id === actId) || crews[0] || {name: ''};
+  const nMem = CREW ? (CREW.members || []).length : ((cc && cc.crews.find(x => x.id === actId)) || {}).n || 0;
+  const plans = CREW ? (CPLANS || []) : (cc && cc.plans) || [];
+  const now = Date.now(), td = todayStr();
+  const homeAll = crews.length > 1 && !!S.settings.homeAll;
+  const ups = homeAll ? (CREW ? upItems(CREWS.map(cr => ({cn: cr.name, plans: CPALL[cr.id] || []}))) : ((cc && cc.all) || []).filter(a => a.s + (a.x.dur || 60) * 60000 > now)) : upItems([{cn: '', plans}]);
+  const mine = nextEntry();
+  if (mine){ const Lk = look(mine), [ms0] = span(mine); ups.push({s: ms0.getTime(), uid: ME ? ME.uid : '_me', who: (PROF && PROF.name) || myName() || t('c_you'), x: {date: mine.date, start: mine.start, dur: mine.dur, name: Lk.name, loc: Lk.loc}, col: ME ? mcol(ME.uid, null) : (S.settings.myColor || MPAL[0]), cn: '', me: true}); }
+  ups.sort((a, b) => a.s - b.s);
+  const seenK = new Set(), per = [];
+  ups.forEach(i => { const k = i.uid || i.who; if (seenK.has(k)) return; seenK.add(k); per.push(i); });
+  const meRow = per.find(i => i.me), show = (meRow ? [meRow].concat(per.filter(i => !i.me).slice(0, 4)) : per.slice(0, 5)).sort((a, b) => a.s - b.s), more = per.length - show.length;
+  const rows = show.map(({who, x, col, cn, me}) => {
+    const dd = Math.round((parse(x.date) - parse(td)) / 864e5);
+    const day = dd === 0 ? t('today') : dd === 1 ? t('tomorrow') : `${dn(wdOf(x.date))} ${fmtDM(parse(x.date))}`;
+    return `<div class="r${me ? ' me' : ''}"><span class="d" style="--c:${col}"><b>${esc(cslim(who))}</b>${me ? ' (' + t('c_you') + ')' : ''} · ${esc(day)} ${esc(cslim(x.start))}</span><span>${esc(cslim(x.name))}${homeAll && cn ? ' · ' + esc(cslim(cn).slice(0, 14)) : (x.loc ? ' · ' + esc(cslim(x.loc)) : '')}</span></div>`;
+  }).join('');
+  const tabs = crews.length > 1 ? `<div class="ctabs"><button data-act="call" class="${homeAll ? 'on' : ''}">${t('h_all')}</button>${crews.map(x => `<button data-act="cact" data-id="${esc(x.id)}" class="${x.id === actId && !homeAll ? 'on' : ''}">${esc(x.name || 'Crew')}</button>`).join('')}</div>` : '';
+  const chat = (CREW ? CCHAT : ((cc && cc.chat) || [])) || [];
+  const un = unreadChat();
+  const msgs = chat.length ? chat.slice(-2).map(m => `<div class="cm"><div class="ct"><b>${esc(cslim(m.name))}</b>${esc(String(m.text || '').slice(0, 120))}</div></div>`).join('') : `<div class="cm" style="opacity:.6"><div class="ct">${t('c_chatNone')}</div></div>`;
+  const status = CREW ? '' : (CERR ? `<div class="cl" style="color:#ff9a8f;white-space:normal">⚠ ${esc(CERR.slice(0, 50))} <u data-act="hreload">${t('c_retry')}</u></div>` : `<div class="cl" style="opacity:.6">${t('c_loading')}</div>`);
+  const lower = homeAll ? `<p class="hint" style="color:var(--mut);margin:2px 6px;font-size:12px">${t('h_allHint')}</p>`
+    : `<button class="primary wkb crew" data-act="hweek"><b>${t('c_btnWeek')}</b><small>${esc(crewNames() || '…')}</small></button>
+       <div class="chcard" data-act="hchat"><div class="chl"><i class="live"></i>${t('c_live')}${nbk(un, 'position:static;display:inline-block;margin-left:8px')}<span class="go">${t('c_btnChat')} ›</span></div><div class="chm">${msgs}</div></div>`;
+  return `${tabs}<div class="cpn"><div class="cph"><small>${t('c_title')} · ${esc(cur.name || '')}${nMem ? ' · ' + t('c_members', nMem) : ''}</small><button class="mn" data-act="hmenu" aria-label="Menu">⋯</button></div><div class="rows">${rows || `<p class="hint" style="color:var(--mut);margin:6px 0 2px">${t('c_homeNone')}</p>`}${more > 0 ? `<div class="more" data-act="hweek">+${more} ${t('h_more')}</div>` : ''}</div>${status}</div>${lower}`;
 }
 function renderHome(){
   const now = new Date(), td = todayStr(), mon = mondayOf(now), from = ymd(mon), to = ymd(addDays(mon,6));
@@ -577,16 +698,17 @@ function renderHome(){
     card = `<div class="next none" data-act="week"><span class="lbl">${t('next')}</span><span class="nm">${t('none')}</span><div class="when"><span>${t('noneHint')}</span></div></div>`;
   }
   const dateLine = L() === 'de' ? `${T.de.dayfull[(now.getDay()+6)%7]} · ${fmtDMY(now)}` : `${T.en.dayfull[(now.getDay()+6)%7]} · ${fmtDMY(now)}`;
-  $('#app').innerHTML = `<div class="top"><button class="ic av" data-act="profile" aria-label="${t('profile')}" style="width:42px;height:42px;font-size:16px">${esc(myInitial())}${FR.some(f => f.status === 'pending' && !f.mine) ? '<i class="bdg"></i>' : ''}</button><div class="ttl"><b>${t('athlete')}</b><span>${dateLine}</span></div><button class="ic" data-act="settings" aria-label="Settings" style="width:42px;height:42px;font-size:16px">⚙︎</button></div>
-    <div class="home"><div class="sec">${t('h_personal')}</div>${card}
+  const tab = S.settings.homeTab === 'c' ? 'c' : 'p', un = unreadChat(), frReq = FR.filter(f => f.status === 'pending' && !f.mine).length;
+  const personal = `${friendStrip()}${card}
       <div class="tiles">
         <div class="tile"><small>${t('thisWeek')}</small><b>${done}/${plan}</b><div class="prog"><i style="width:${plan?Math.round(done/plan*100):0}%"></i></div></div>
         <div class="tile"><small>${t('total')}</small><b>${all.length}</b></div>
         <div class="tile"><small>${t('most')}</small><b class="sm">${top?esc(top.name):'–'}</b></div>
       </div>
-      <button class="primary pw" data-act="week"><b>${t('personal')}</b><small>${t('thisWeek')} ${done}/${plan}</small></button>
-      ${typeof crewPanel === 'function' ? crewPanel() : ''}
-    </div>`;
+      <button class="primary wkb" data-act="week"><b>${t('personal')}</b><small>${t('thisWeek')} ${done}/${plan}</small></button>`;
+  $('#app').innerHTML = `<div class="top"><button class="ic mbtn" data-act="menu" aria-label="Menu" style="width:42px;height:42px;font-size:20px">☰${nbk(frReq + un)}</button><div class="ttl"><b>${t('athlete')}</b><span>${dateLine}</span></div><button class="ic av" data-act="profile" aria-label="${t('profile')}" style="width:42px;height:42px;font-size:16px">${esc(myInitial())}${nbk(frReq)}</button></div>
+    <div class="seg"><button class="p${tab === 'p' ? ' on' : ''}" data-act="hp">${t('h_tabP')}</button><button class="c${tab === 'c' ? ' on' : ''}" data-act="hc">${t('h_tabC')}${nbk(un, 'position:static;display:inline-block;margin-left:6px;vertical-align:middle')}</button></div>
+    <div class="home ${tab}">${tab === 'p' ? personal : crewPage()}</div>`;
 }
 
 /* ---------- Sheets ---------- */
@@ -730,7 +852,9 @@ function openDoc(k, first){
 /* ---------- Aktionen ---------- */
 document.addEventListener('click', ev => {
   if (ev.target.id === 'sheetBg') return closeSheet();
+  if (ev.target.id === 'drawerBg') return closeDrawer();
   const el = ev.target.closest('[data-act]'); if (!el) return;
+  if (el.closest('#drawer')) closeDrawer();
   ev.stopPropagation();
   const a = el.dataset.act, id = el.dataset.id, e = id ? entryById(id) : null;
   switch (a){
@@ -769,6 +893,11 @@ document.addEventListener('click', ev => {
     
     case 'settings': openSettings(); break;
     case 'profile': openProfile(); break;
+    case 'menu': openDrawer(); break;
+    case 'friends': openFriends(); break;
+    case 'hp': S.settings.homeTab = 'p'; save(); render(); break;
+    case 'hc': S.settings.homeTab = 'c'; save(); render(); break;
+    case 'cwtog': { const k = CREW ? CREW.id : ''; const m = (S.settings.cwHide = S.settings.cwHide || {}); const a2 = m[k] || []; m[k] = a2.includes(el.dataset.u) ? a2.filter(u => u !== el.dataset.u) : a2.concat(el.dataset.u); save(); render(); break; }
     case 'ffview': openFriendWeek(el.dataset.u); break;
     case 'facc': answerFriend(el.dataset.id, true); break;
     case 'frm': answerFriend(el.dataset.id, false); break;
@@ -953,7 +1082,7 @@ async function loadFriends(){
   if (key !== FRKEY){ FRKEY = key; schedulePublish(); }
 }
 const myEntries = () => { const from = ymd(addDays(new Date(), -7)); return S.entries.filter(e => blockOf(e) && blockOf(e).sync && e.date >= from).slice(0, 300).map(e => { const Lk = look(e); return {date: e.date, start: e.start, dur: e.dur || 0, name: cslim(Lk.name), loc: cslim(Lk.loc), color: safeColor(Lk.color)}; }); };
-function frSheetBack(){ if (document.querySelector('#sheet .prof')) openProfile(); else if (CREW && sheetOpen()) mainCrewSheet(); }
+function frSheetBack(){ if (document.querySelector('#sheet .frs')) openFriends(); else if (document.querySelector('#sheet .prof')) openProfile(); else if (CREW && sheetOpen()) mainCrewSheet(); }
 async function sendFriend(u, n){
   if (!confirm(t('f_askQ', n))) return;
   const {fs, db} = FB, users = [ME.uid, u].sort();
@@ -1182,7 +1311,7 @@ async function leaveCrew(cr){
 }
 
 /* ---- Chat ---- */
-function chatStop(){ if (chatUnsub){ try { chatUnsub(); } catch(e){} chatUnsub = null; } }
+function chatStop(){ if (chatUnsub && chatThread === 'crew' && CREW){ (S.settings.seen = S.settings.seen || {})[CREW.id] = Date.now(); save(); if (page === 'home') setTimeout(render, 0); } if (chatUnsub){ try { chatUnsub(); } catch(e){} chatUnsub = null; } }
 let chatThread = 'crew';
 function openChat(thread, title, back, loc){
   openSheet(`<h3>${esc(title)}</h3>${loc ? `<p class="hint" style="margin:-4px 0 6px;font-weight:700">📍 ${esc(loc)}</p>` : ''}<p class="hint">${t('c_chatRules')}</p><div id="chatList" class="chatlist"><p class="hint">${t('c_load')}</p></div>
@@ -1237,7 +1366,7 @@ function upItems(list){
     if (!x || !x.date || !x.start || x.date < td) return;
     const k = p.uid + x.date + x.start + x.name; if (seen.has(k)) return; seen.add(k);
     const [h, m] = String(x.start).split(':').map(Number), d = parse(x.date); d.setHours(h || 0, m || 0, 0, 0);
-    if (d.getTime() + (x.dur || 60) * 60000 > now) out.push({s: d.getTime(), who: p.name, x, col: mcol(p.uid, p), cn: src.cn});
+    if (d.getTime() + (x.dur || 60) * 60000 > now) out.push({s: d.getTime(), uid: p.uid, who: p.name, x, col: mcol(p.uid, p), cn: src.cn});
   })));
   return out.sort((a, b) => a.s - b.s);
 }
@@ -1245,7 +1374,7 @@ function cacheCrew(){
   try {
     const td = todayStr(), plans = [];
     (CPLANS || []).forEach(p => { plans.push({uid: p.uid, name: p.name, color: mcol(p.uid, p), entries: (ME && p.uid === ME.uid) ? [] : (p.entries || []).filter(x => x && x.date >= td).slice(0, 12)}); });
-    S.settings.cc = {act: CREW ? CREW.id : null, crews: CREWS.map(x => ({id: x.id, name: x.name, n: (x.members || []).length})), plans, chat: CCHAT, all: upItems(CREWS.map(cr => ({cn: cr.name, plans: CPALL[cr.id] || []}))).slice(0, 8).map(i => ({s: i.s, who: i.who, col: i.col, cn: i.cn, x: {date: i.x.date, start: i.x.start, dur: i.x.dur, name: i.x.name, loc: i.x.loc}}))};
+    S.settings.cc = {act: CREW ? CREW.id : null, crews: CREWS.map(x => ({id: x.id, name: x.name, n: (x.members || []).length})), plans, chat: CCHAT, all: upItems(CREWS.map(cr => ({cn: cr.name, plans: CPALL[cr.id] || []}))).slice(0, 8).map(i => ({s: i.s, uid: i.uid, who: i.who, col: i.col, cn: i.cn, x: {date: i.x.date, start: i.x.start, dur: i.x.dur, name: i.x.name, loc: i.x.loc}}))};
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch(e){}
 }
@@ -1258,7 +1387,7 @@ function homeChatSub(){
   try {
     homeUnsub = fs.onSnapshot(fs.query(fs.collection(db, 'crews', CREW.id, 'messages'), fs.orderBy('ts', 'desc'), fs.limit(30)), snap => {
       const ms = x => (x.ts && x.ts.toMillis) ? x.ts.toMillis() : Date.now();
-      CCHAT = snap.docs.map(d => d.data({serverTimestamps: 'estimate'})).filter(x => x.thread === 'crew').sort((a, b) => ms(a) - ms(b)).slice(-8).map(m => ({name: cslim(m.name), text: String(m.text || '').slice(0, 120)}));
+      CCHAT = snap.docs.map(d => d.data({serverTimestamps: 'estimate'})).filter(x => x.thread === 'crew').sort((a, b) => ms(a) - ms(b)).slice(-8).map(m => ({name: cslim(m.name), text: String(m.text || '').slice(0, 120), uid: m.uid, t: ms(m)}));
       cacheCrew(); if (page === 'home') render();
     }, e => console.log('snap err', e && e.code));
   } catch(e){}
@@ -1277,8 +1406,9 @@ function crewWeekBtn(){
 }
 function renderCrewWeekPage(){
   cmon = cmon || mondayOf(new Date());
-  const mon = cmon, sun = addDays(mon, 6), wk = isoWeek(mon), td = todayStr(), plans = FSRC ? FSRC.plans : (CPLANS || []);
-  let h = `<div class="top"><button data-act="cwprev">‹</button><div class="ttl"><b>${FSRC ? t('f_one') : t('c_title')} · ${t('wk')} ${wk.w}</b><span>${esc(FSRC ? FSRC.name : (CREW ? CREW.name || '' : ''))} · ${fmtDM(mon)} – ${fmtDM(sun)}</span></div><button data-act="cwnext">›</button></div><div class="days">`;
+  const mon = cmon, sun = addDays(mon, 6), wk = isoWeek(mon), td = todayStr(), allP = FSRC ? FSRC.plans : (CPLANS || []), hid = (!FSRC && CREW && (S.settings.cwHide || {})[CREW.id]) || [], plans = FSRC ? allP : allP.filter(p => !hid.includes(p.uid));
+  const fl = FSRC ? '' : `<div class="cwf">${allP.map(p => `<button class="fchip${hid.includes(p.uid) ? ' off' : ''}" data-act="cwtog" data-u="${esc(p.uid)}" style="--c:${mcol(p.uid, p)}"><i></i>${esc(cslim(p.name).slice(0, 10))}</button>`).join('')}</div>`;
+  let h = `<div class="top"><button data-act="cwprev">‹</button><div class="ttl"><b>${FSRC ? t('f_one') : t('c_title')} · ${t('wk')} ${wk.w}</b><span>${esc(FSRC ? FSRC.name : (CREW ? CREW.name || '' : ''))} · ${fmtDM(mon)} – ${fmtDM(sun)}</span></div><button data-act="cwnext">›</button></div>${fl}<div class="days">`;
   for (let i = 0; i < 7; i++){
     const d = addDays(mon, i), ds = ymd(d), items = [];
     plans.forEach(p => (p.entries || []).filter(x => x && x.date === ds).forEach(x => items.push({x, who: p.name, uid: p.uid, col: mcol(p.uid, p)})));
