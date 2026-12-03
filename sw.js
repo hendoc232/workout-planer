@@ -1,4 +1,4 @@
-const C = 'wp-2.1.0';
+const C = 'wp-2.1.1';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(ASSETS)));

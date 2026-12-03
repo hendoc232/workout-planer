@@ -316,6 +316,8 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 .srow .sh{display:flex;justify-content:space-between;font-size:15px}.srow .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 .sbar{height:8px;border-radius:5px;background:#eee7dc;margin:8px 0 4px;overflow:hidden}.sbar i{display:block;height:100%;border-radius:5px}
 .mute{color:#6b6478;font-size:12px}
+.add3{margin:0 0 8px}.add3 button{padding:9px 4px;font-size:12px}.btnrow:empty{display:none}
+#sheet .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#e6dfd2;border:1px solid #d9d1c5;padding:3px;gap:3px}#sheet .seg button{color:#6b6478;padding:9px 4px;font-size:12px;letter-spacing:.04em}#sheet .seg button.on{background:#4a2fe0!important;color:#fff}
 </style>
 </head>
 <body>
@@ -327,7 +329,7 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '2.1.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '2.1.1', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -383,6 +385,7 @@ const T = {
   next:'Nächstes Workout', none:'Noch nichts geplant', noneHint:'Plane deine Woche im Wochenplan',
   thisWeek:'Diese Woche', total:'Gesamt', most:'Meistgemacht', perWeek:'Erledigt pro Woche', openWeek:'Wochenplan öffnen',
   running:'Läuft gerade', inMin:n => `in ${n} Min`, inHM:(h,m) => `in ${h} Std ${m} Min`, inDays:n => `in ${n} Tagen`,
+  add_sug:'Vorschläge', add_all:'Alle Bausteine', add_crew:'Von Crew', add_noSug:'Noch keine Vorschläge. Bestätige vergangene Einheiten mit ✓, dann lernt die App.', add_noCrew:'Noch keine Bausteine von deiner Crew.', add_sugHint:'Gezählt wird Trainingsart und Wochentag, Ort und Uhrzeit sind egal.',
   addTitle:d => `Hinzufügen · ${d}`, suggestions:'Vorschläge (gelernt)', allBlocks:'Alle Bausteine', cancel:'Abbrechen',
   sugInfo:(n,d,tm) => `${n}× ${d} · meist ${tm}`, min:'min',
   template:'Vorlage (Baustein)', wtype:'Trainingstyp', loc:'Ort', noLoc:'kein Ort', start:'Start', durMin:'Dauer (min)', color:'Farbe', day:'Tag', status:'Status',
@@ -416,6 +419,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['2.1.1','03.12.2026',['Hinzufügen-Fenster: Umschalter Vorschläge | Alle Bausteine | Von Crew, „Neuer Baustein“ oben','Vorschläge zählen nur Trainingsart und Wochentag (Ort und Uhrzeit egal)','Unteren Schließen-Button entfernt, es gibt das ✕ oben rechts']],
    ['2.1.0','02.12.2026',['Privater Chat mit Freunden (mit roter Zahl)','Crew-Statistik: erledigt gegen geplant, mit Schalter „Erledigtes teilen“','Crew-Seite: Termine nach Tag gruppiert, Wochen-Buttons unten','✕ in allen Fenstern, Hintergrund und Freundesleiste korrigiert']],
    ['2.0.0','02.12.2026',['Neue Startseite: Umschalter Persönlich | Crew in eigenen Farben','Seitenmenü (☰) mit Freunden, Crews, Statistik, Einstellungen und Info','Freundesleiste auf der Persönlich-Seite','Crew-Seite: nächstes Workout pro Mitglied (auch deins), gleich große Wochen-Buttons, eigener Chat-Baustein','Rote Zahlen für Freundschaftsanfragen und ungelesene Chat-Nachrichten','Crew-Woche: Mitglieder einzeln ein- und ausblenden']],
    ['1.9.1','29.11.2026',['Startseite in zwei Bereiche geteilt: Persönlich und Crew (mit Chat, Crew-Woche und Menü direkt im Crew-Bereich)']],
@@ -466,6 +470,7 @@ const T = {
   next:'Next workout', none:'Nothing planned yet', noneHint:'Plan your week in the weekly plan',
   thisWeek:'This week', total:'Total', most:'Most done', perWeek:'Done per week', openWeek:'Open weekly plan',
   running:'In progress', inMin:n => `in ${n} min`, inHM:(h,m) => `in ${h}h ${m}m`, inDays:n => `in ${n} days`,
+  add_sug:'Suggestion', add_all:'All blocks', add_crew:'From crew', add_noSug:'No suggestions yet. Confirm past sessions with ✓ and the app learns.', add_noCrew:'No blocks from your crew yet.', add_sugHint:'Counted by workout type and weekday; place and time do not matter.',
   addTitle:d => `Add · ${d}`, suggestions:'Suggestions (learned)', allBlocks:'All blocks', cancel:'Cancel',
   sugInfo:(n,d,tm) => `${n}× ${d} · usually ${tm}`, min:'min',
   template:'Template (block)', wtype:'Workout type', loc:'Location', noLoc:'no location', start:'Start', durMin:'Duration (min)', color:'Color', day:'Day', status:'Status',
@@ -499,6 +504,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['2.1.1','03.12.2026',['Add sheet: switch Suggestion | All blocks | From crew, “New block” at the top','Suggestions count only workout type and weekday (place and time do not matter)','Removed the bottom close button, use the ✕ at the top right']],
    ['2.1.0','02.12.2026',['Private chat with friends (with red counter)','Crew stats: completed vs planned, with a “Share completed” switch','Crew page: sessions grouped by day, week buttons at the bottom','✕ in all sheets, background and friends strip fixed']],
    ['2.0.0','02.12.2026',['New home: Personal | Crew switch in their own colors','Side menu (☰) with friends, crews, stats, settings and info','Friends strip on the Personal page','Crew page: next workout per member (yours included), equal week buttons, own chat card','Red counters for friend requests and unread chat messages','Crew week: show or hide members individually']],
    ['1.9.1','29.11.2026',['Home split into two areas: Personal and Crew (chat, crew week and menu inside the crew area)']],
@@ -544,7 +550,8 @@ function applySplash(){ const a = $('#sp2'), b = $('#sp3'); if (a) a.textContent
 const counted = () => { const td = todayStr(); return S.entries.filter(e => e.done === true && e.date < td && blockOf(e)); };
 function learnedTime(blockId, wd){
   const b = S.blocks.find(x => x.id === blockId);
-  const c = counted().filter(e => e.blockId === blockId);
+  const k = b.name.trim().toLowerCase();
+  const c = counted().filter(e => look(e).name.trim().toLowerCase() === k);
   const pool = c.filter(e => wdOf(e.date) === wd);
   const use = pool.length ? pool : c;
   if (!use.length) return b.start;
@@ -552,17 +559,26 @@ function learnedTime(blockId, wd){
   return Object.entries(m).sort((a,b2) => b2[1]-a[1] || a[0].localeCompare(b2[0]))[0][0];
 }
 function suggestions(wd){
-  const m = {};
-  counted().filter(e => wdOf(e.date) === wd).forEach(e => m[e.blockId] = (m[e.blockId]||0) + 1);
-  return Object.entries(m).map(([id,n]) => ({block:S.blocks.find(b => b.id === id), n, time:learnedTime(id,wd)}))
-    .filter(s => s.block && !s.block.archived).sort((a,b) => b.n - a.n);
+  // zählt nur Trainingsart + Wochentag (Ort und Uhrzeit egal)
+  const g = {};
+  counted().filter(e => wdOf(e.date) === wd).forEach(e => {
+    const k = look(e).name.trim().toLowerCase(); if (!k) return;
+    const o = g[k] || (g[k] = {n: 0, blocks: {}, st: {}});
+    o.n++; o.blocks[e.blockId] = (o.blocks[e.blockId] || 0) + 1; o.st[e.start] = (o.st[e.start] || 0) + 1;
+  });
+  return Object.values(g).map(o => {
+    const bid = Object.entries(o.blocks).filter(([id]) => { const b = S.blocks.find(x => x.id === id); return b && !b.archived; }).sort((a, b) => b[1] - a[1])[0];
+    if (!bid) return null;
+    const time = Object.entries(o.st).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+    return {block: S.blocks.find(x => x.id === bid[0]), n: o.n, time};
+  }).filter(Boolean).sort((a, b) => b.n - a.n);
 }
 
 /* ---------- UI-Helfer ---------- */
 let toastT;
 function toast(msg, ms=3200){ const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
 let quickId = null;
-function openSheet(html){ if (typeof chatStop === 'function') chatStop(); quickId = null; $('#sheet').innerHTML = '<button class="xcl" data-act="close" aria-label="Close">✕</button>' + html; $('#sheetBg').classList.remove('hidden'); }
+function openSheet(html){ if (typeof chatStop === 'function') chatStop(); quickId = null; $('#sheet').innerHTML = '<button class="xcl" data-act="close" aria-label="Close">✕</button>' + html; $('#sheet').querySelectorAll('.btnrow [data-act="close"]:not(.primary)').forEach(b => b.remove()); $('#sheet').querySelectorAll('.btnrow').forEach(x => { if (!x.children.length) x.remove(); }); $('#sheetBg').classList.remove('hidden'); }
 function closeSheet(){ if (typeof chatStop === 'function') chatStop(); $('#sheetBg').classList.add('hidden'); }
 const sheetOpen = () => !$('#sheetBg').classList.contains('hidden');
 
@@ -760,15 +776,19 @@ const byUse = u => (a,b) => (u[b.id]||0) - (u[a.id]||0) || a.name.localeCompare(
 function blockBtn(b, ds, info){
   return `<button class="bb" style="--c:${esc(b.color)}" data-act="addblock" data-id="${b.id}" data-date="${ds}"><b>${esc(b.name)}</b>${b.loc?`<small style="margin-left:6px">${esc(b.loc)}</small>`:''}<small>${esc(info||'')}</small></button>`;
 }
-function openAdd(ds){
-  const wd = wdOf(ds), sug = suggestions(wd).slice(0,3);
-  let h = `<h3>${t('addTitle', `${dn(wd)} ${fmtDM(parse(ds))}`)}</h3>`;
-  if (sug.length) h += `<h4>${t('suggestions')}</h4>` + sug.map(s => blockBtn(s.block, ds, t('sugInfo', s.n, dn(wd), s.time))).join('');
-  h += `<h4>${t('allBlocks')}</h4>` + S.blocks.filter(b => !b.archived).sort(byUse(usage())).map(b => blockBtn(b, ds, b.sync ? `${b.start} · ${b.dur} ${t('min')}` : '')).join('');
-  const cb = typeof crewBlocks === 'function' ? crewBlocks() : [];
-  if (cb.length) h += `<h4>${t('c_fromCrew')}</h4>` + cb.map(x => `<button class="bb" style="--c:${esc(x.color)}" data-act="addcrew" data-date="${ds}" data-name="${esc(x.name)}" data-loc="${esc(x.loc)}" data-color="${esc(x.color)}" data-start="${esc(x.start)}" data-dur="${esc(x.dur)}"><b>${esc(x.name)}</b>${x.loc?`<small class="lc">${esc(x.loc)}</small>`:''}<small class="r">${t('c_crewUse', x.m)} · ${esc(x.start)}</small></button>`).join('');
-  if (!S.blocks.some(b => !b.archived) && !cb.length) h += `<p class="hint">${t('noBlocks')}</p>`;
-  h += `<div class="btnrow"><button data-act="close">${t('cancel')}</button><button class="primary" data-act="newblock">${t('newBlock')}</button></div>`;
+let addMode = null;
+function openAdd(ds, mode){
+  const wd = wdOf(ds), sug = suggestions(wd).slice(0, 5), cb = typeof crewBlocks === 'function' ? crewBlocks() : [];
+  if (mode) addMode = mode;
+  if (!addMode || (addMode === 'sug' && mode === undefined && !sug.length)) addMode = sug.length ? 'sug' : 'all';
+  const tab = (m, l) => `<button class="${addMode === m ? 'on' : ''}" data-act="addmode" data-m="${m}" data-date="${ds}">${l}</button>`;
+  let h = `<h3>${t('addTitle', `${dn(wd)} ${fmtDM(parse(ds))}`)}</h3><button class="primary" data-act="newblock" style="width:100%;margin:2px 0 10px;padding:12px">${t('newBlock')}</button>
+    <div class="seg add3">${tab('sug', t('add_sug'))}${tab('all', t('add_all'))}${tab('crew', t('add_crew'))}</div>`;
+  if (addMode === 'sug') h += sug.length ? sug.map(x => blockBtn(x.block, ds, t('sugInfo', x.n, dn(wd), x.time))).join('') + `<p class="hint">${t('add_sugHint')}</p>` : `<p class="hint">${t('add_noSug')}</p>`;
+  else if (addMode === 'all'){
+    h += S.blocks.filter(b => !b.archived).sort(byUse(usage())).map(b => blockBtn(b, ds, b.sync ? `${b.start} · ${b.dur} ${t('min')}` : '')).join('');
+    if (!S.blocks.some(b => !b.archived)) h += `<p class="hint">${t('noBlocks')}</p>`;
+  } else h += cb.length ? cb.map(x => `<button class="bb" style="--c:${esc(x.color)}" data-act="addcrew" data-date="${ds}" data-name="${esc(x.name)}" data-loc="${esc(x.loc)}" data-color="${esc(x.color)}" data-start="${esc(x.start)}" data-dur="${esc(x.dur)}"><b>${esc(x.name)}</b>${x.loc ? `<small class="lc">${esc(x.loc)}</small>` : ''}<small class="r">${t('c_crewUse', x.m)} · ${esc(x.start)}</small></button>`).join('') : `<p class="hint">${t('add_noCrew')}</p>`;
   openSheet(h);
 }
 function openEdit(id){
@@ -928,6 +948,7 @@ document.addEventListener('click', ev => {
     case 'stats': openStats(); break;
     case 'blocks': openBlocks(); break;
     case 'newblock': openBlockEdit('new'); break;
+    case 'addmode': openAdd(el.dataset.date, el.dataset.m); break;
     case 'editblock': openBlockEdit(id); break;
     case 'archive': { const b = S.blocks.find(x => x.id === id); b.archived = !b.archived; save(); openBlocks(); render(); break; }
     case 'saveblock': saveBlock(id); break;
