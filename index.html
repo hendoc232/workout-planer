@@ -340,7 +340,7 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '2.2.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '2.2.1', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -430,6 +430,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['2.2.1','08.12.2026',['Statistik: Trainings mit gleichem Namen werden zusammengefasst (egal welche Farbe oder Zeit), nach Häufigkeit sortiert, Restday ganz unten']],
    ['2.2.0','04.12.2026',['Startseite Personal: Serie (Wochen in Folge) und Buttons für Stats und Menü','Startseite Crew: „Heute zusammen“ (gleiches Training, gleiche Zeit oder gleicher Ort) und Buttons für Crew-Stats und Crews & Menü']],
    ['2.1.1','03.12.2026',['Hinzufügen-Fenster: Umschalter Vorschläge | Alle Bausteine | Von Crew, „Neuer Baustein“ oben','Vorschläge zählen nur Trainingsart und Wochentag (Ort und Uhrzeit egal)','Unteren Schließen-Button entfernt, es gibt das ✕ oben rechts']],
    ['2.1.0','02.12.2026',['Privater Chat mit Freunden (mit roter Zahl)','Crew-Statistik: erledigt gegen geplant, mit Schalter „Erledigtes teilen“','Crew-Seite: Termine nach Tag gruppiert, Wochen-Buttons unten','✕ in allen Fenstern, Hintergrund und Freundesleiste korrigiert']],
@@ -516,6 +517,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['2.2.1','08.12.2026',['Statistics: workouts with the same name are merged (any color or time), ranked by count, rest day at the bottom']],
    ['2.2.0','04.12.2026',['Personal home: streak (weeks in a row) and buttons for stats and menu','Crew home: “Together today” (same workout, time or place) and buttons for crew stats and crews & menu']],
    ['2.1.1','03.12.2026',['Add sheet: switch Suggestion | All blocks | From crew, “New block” at the top','Suggestions count only workout type and weekday (place and time do not matter)','Removed the bottom close button, use the ✕ at the top right']],
    ['2.1.0','02.12.2026',['Private chat with friends (with red counter)','Crew stats: completed vs planned, with a “Share completed” switch','Crew page: sessions grouped by day, week buttons at the bottom','✕ in all sheets, background and friends strip fixed']],
@@ -874,12 +876,18 @@ function openPending(){
   openSheet(`<h3>${t('pendTitle')}</h3><p class="hint">${t('pendHint')}</p>` + list.map(e => { const Lk = look(e); return `<div class="pend"><div class="n"><b>${esc(Lk.name)}</b><small>${dn(wdOf(e.date))} ${fmtDM(parse(e.date))}${Lk.loc?' · '+esc(Lk.loc):''}</small></div><button data-act="status" data-from="pend" data-id="${e.id}" data-v="true">✓</button><button data-act="status" data-from="pend" data-id="${e.id}" data-v="false">✗</button></div>`; }).join('') + `<div class="btnrow"><button data-act="close">${t('close')}</button></div>`);
 }
 function openStats(){
-  const c = counted();
-  const rows = S.blocks.map(b => {
+  const c = counted(), g = {};
+  S.blocks.forEach(b => {
+    const k = b.name.trim().toLowerCase().replace(/\s+/g, ' '); if (!k) return;
     const cnt = Array(7).fill(0); c.filter(e => e.blockId === b.id).forEach(e => cnt[wdOf(e.date)]++);
-    const tot = cnt.reduce((a,x) => a+x, 0); if (!tot) return '';
-    return `<tr><td style="font-weight:700"><span class="dot" style="background:${esc(b.color)}"></span>${esc(b.name)}</td>${cnt.map(n => n?`<td>${n}</td>`:'<td class="z">·</td>').join('')}<td><b>${tot}</b></td></tr>`;
-  }).join('');
+    const tot = cnt.reduce((a, x) => a + x, 0); if (!tot) return;
+    const r = g[k] = g[k] || {name: b.name.trim(), color: b.color, best: 0, cnt: Array(7).fill(0), tot: 0, rest: false};
+    cnt.forEach((n, d) => { r.cnt[d] += n; }); r.tot += tot;
+    if (tot > r.best){ r.best = tot; r.color = b.color; r.name = b.name.trim(); }
+    if (!b.sync || /^(rest ?day|ruhetag)$/.test(k)) r.rest = true;
+  });
+  const rows = Object.values(g).sort((a, b) => (a.rest - b.rest) || b.tot - a.tot || a.name.localeCompare(b.name)).map(r =>
+    `<tr><td style="font-weight:700"><span class="dot" style="background:${esc(r.color)}"></span>${esc(r.name)}</td>${r.cnt.map(n => n ? `<td>${n}</td>` : '<td class="z">·</td>').join('')}<td><b>${r.tot}</b></td></tr>`).join('');
   openSheet(`<h3>${t('statsTitle')}</h3><p class="hint">${t('statsHint', c.length)}</p>` +
     (rows ? `<table><tr><th></th>${T[L()].days.map(d => `<th>${d}</th>`).join('')}<th>Σ</th></tr>${rows}</table>` : `<p class="hint">${t('statsEmpty')}</p>`) +
     `<div class="btnrow"><button data-act="close">${t('close')}</button></div>`);
