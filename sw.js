@@ -1,4 +1,4 @@
-const C = 'wp-2.4.2';
+const C = 'wp-2.4.3';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => Promise.all(ASSETS.map(a => fetch(new Request(a, {cache: 'reload'})).then(r => { if (r.ok) return c.put(a, r); })))));
