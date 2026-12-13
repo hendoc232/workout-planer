@@ -344,6 +344,7 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 .tgc.tgx .tr b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tgc.tgx .tr span,.tgc.tgx .tr em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tgc.tgx .tr span{font-size:13px}.tgc.tgx .tr em{font-size:11px}
+.bar.big button{padding:17px 6px;font-size:12px;letter-spacing:.05em}.bar.big .ic{padding:17px 6px;font-size:20px}.bar.big .ic svg{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -355,7 +356,7 @@ button.mchip{cursor:pointer;font-family:inherit;-webkit-backdrop-filter:none;bac
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '2.4.3', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '2.4.4', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -621,7 +622,7 @@ function render(){ if (page !== 'cweek') FSRC = null; if (page === 'home') rende
 function renderWeek(){
   const mon = view.mon, sun = addDays(mon,6), wk = isoWeek(mon), td = todayStr();
   const nPend = S.entries.filter(e => e.date < td && e.done === null && blockOf(e)).length;
-  let h = `<div class="top"><button data-act="prev">‹</button><div class="ttl"><b>${t('wk')} ${wk.w}</b><span>${fmtDM(mon)} – ${fmtDMY(sun)}</span></div><button data-act="next">›</button></div>`;
+  let h = `<div class="top"><button data-act="prev">‹</button><div class="ttl" data-act="thisweek"><b>${t('wk')} ${wk.w}</b><span>${fmtDM(mon)} – ${fmtDMY(sun)}</span></div><button data-act="next">›</button></div>`;
   if (nPend) h += `<button class="pill" data-act="pending">${t('confirmN', nPend)}</button>`;
   h += `<div class="days">`;
   for (let i=0;i<7;i++){
@@ -636,7 +637,7 @@ function renderWeek(){
     }).join('');
     h += `<section class="day ${ds===td?'today':''}" data-date="${ds}"><div class="dl"><b>${dn(i)}</b><small>${fmtDM(d)}</small></div><div class="chips">${chips || `<div class="free">${t('free')}</div>`}</div><button class="add" data-act="add" data-date="${ds}">+</button></section>`;
   }
-  h += `</div><div class="bar" style="grid-template-columns:auto 1fr 1fr 1.3fr auto auto"><button class="ic" data-act="home" aria-label="Home">⌂</button><button data-act="thisweek">${t('today')}</button><button data-act="stats">${t('stats')}</button><button data-act="blocks">${t('blocks')}</button><button class="ic" data-act="story" aria-label="${t('story_btn')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:block;pointer-events:none"><path d="M12 15V3.5M7.8 7.4 12 3.2l4.2 4.2"/><path d="M6 10.5H5.2A1.7 1.7 0 0 0 3.5 12.2v6.6a1.7 1.7 0 0 0 1.7 1.7h13.6a1.7 1.7 0 0 0 1.7-1.7v-6.6a1.7 1.7 0 0 0-1.7-1.7H18"/></svg></button><button class="ic" data-act="settings" aria-label="Settings">⚙︎</button></div>`;
+  h += `</div><div class="bar big" style="grid-template-columns:1fr 2fr 1fr 1fr"><button class="ic" data-act="home" aria-label="Home">⌂</button><button data-act="blocks">${t('blocks')}</button><button class="ic" data-act="story" aria-label="${t('story_btn')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:block;pointer-events:none"><path d="M12 15V3.5M7.8 7.4 12 3.2l4.2 4.2"/><path d="M6 10.5H5.2A1.7 1.7 0 0 0 3.5 12.2v6.6a1.7 1.7 0 0 0 1.7 1.7h13.6a1.7 1.7 0 0 0 1.7-1.7v-6.6a1.7 1.7 0 0 0-1.7-1.7H18"/></svg></button><button class="ic" data-act="settings" aria-label="Settings">⚙︎</button></div>`;
   $('#app').innerHTML = h;
 }
 function nextEntry(){
@@ -1604,7 +1605,7 @@ function renderCrewWeekPage(){
   cmon = cmon || mondayOf(new Date());
   const mon = cmon, sun = addDays(mon, 6), wk = isoWeek(mon), td = todayStr(), allP = FSRC ? FSRC.plans : (CPLANS || []), hid = (!FSRC && CREW && (S.settings.cwHide || {})[CREW.id]) || [], plans = FSRC ? allP : allP.filter(p => !hid.includes(p.uid));
   const fl = FSRC ? '' : `<div class="cwf">${allP.map(p => `<button class="fchip${hid.includes(p.uid) ? ' off' : ''}" data-act="cwtog" data-u="${esc(p.uid)}" style="--c:${mcol(p.uid, p)}"><i></i>${esc(cslim(p.name).slice(0, 10))}</button>`).join('')}</div>`;
-  let h = `<div class="top"><button data-act="cwprev">‹</button><div class="ttl"><b>${FSRC ? t('f_one') : t('c_title')} · ${t('wk')} ${wk.w}</b><span>${esc(FSRC ? FSRC.name : (CREW ? CREW.name || '' : ''))} · ${fmtDM(mon)} – ${fmtDM(sun)}</span></div><button data-act="cwnext">›</button></div>${fl}<div class="days">`;
+  let h = `<div class="top"><button data-act="cwprev">‹</button><div class="ttl" data-act="cwthis"><b>${FSRC ? t('f_one') : t('c_title')} · ${t('wk')} ${wk.w}</b><span>${esc(FSRC ? FSRC.name : (CREW ? CREW.name || '' : ''))} · ${fmtDM(mon)} – ${fmtDM(sun)}</span></div><button data-act="cwnext">›</button></div>${fl}<div class="days">`;
   for (let i = 0; i < 7; i++){
     const d = addDays(mon, i), ds = ymd(d), items = [];
     plans.forEach(p => (p.entries || []).filter(x => x && x.date === ds).forEach(x => items.push({x, who: p.name, uid: p.uid, col: mcol(p.uid, p)})));
@@ -1619,7 +1620,7 @@ function renderCrewWeekPage(){
     const wgt = n === 0 ? 0.95 : tier === 'big' ? 1.1 : tier === 'mid' ? 1.1 : Math.max(1, Math.ceil(n / 2) * 0.42 + 0.3);
     h += `<section class="day ${ds === td ? 'today' : ''}${tier === 'mini' ? ' mini' : ''}" style="flex:${wgt} 1 0"><div class="dl"><b>${dn(i)}</b><small>${fmtDM(d)}</small></div><div class="chips${tier !== 'big' ? ' mini' : ''}">${chips || `<div class="free">${t('free')}</div>`}</div></section>`;
   }
-  h += `</div><div class="bar" style="grid-template-columns:auto 1fr 1fr${FSRC ? '' : ' 1fr'}"><button class="ic" data-act="home" aria-label="Home">⌂</button><button data-act="cwthis">${t('today')}</button>${FSRC ? `<button data-act="fchat" data-u="${esc(FSRC.uid)}">💬 ${t('f_chat')}</button>` : `<button data-act="hchat">${t('c_btnChat')}</button><button data-act="hmenu">${t('c_btnMenu')}</button>`}</div>`;
+  h += `</div><div class="bar big" style="grid-template-columns:1fr 2fr${FSRC ? '' : ' 2fr'}"><button class="ic" data-act="home" aria-label="Home">⌂</button>${FSRC ? `<button data-act="fchat" data-u="${esc(FSRC.uid)}">💬 ${t('f_chat')}</button>` : `<button data-act="hchat">${t('c_btnChat')}</button><button data-act="hmenu">${t('c_btnMenu')}</button>`}</div>`;
   $('#app').innerHTML = h;
 }
 function openCrewWeekPage(){ page = 'cweek'; cmon = mondayOf(new Date()); closeSheet(); render(); crewRefresh(); }
