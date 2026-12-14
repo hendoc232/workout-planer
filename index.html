@@ -358,7 +358,7 @@ html.gapfix .glow{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#0
 <script>
 'use strict';
 /* ---------- App-Infos ---------- */
-const VERSION = '2.4.5', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
+const VERSION = '2.5.0', RELEASED = '27.11.2026', AUTHOR = 'Hendrik Behrens', CONTACT = 'Hendrik.Behrens.to@gmx.de', YEAR = 2026;
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -448,6 +448,7 @@ const T = {
    ['Deine Daten','Alles bleibt auf deinem Gerät. Sichere es unter ⚙︎ → Daten sichern. Öffne die App immer über das Homescreen-Symbol, denn Safari speichert getrennt.']
   ],
   changes:[
+   ['2.5.0','14.12.2026',['Red count on the “Personal” tab: new friend messages and chats about your sessions','Red count on the “Crew” tab: new crew chat messages, including crews that are not active']],
    ['2.4.0','13.12.2026',['Personal week: Button „Story“ teilt deine Woche als Bild im Look der App (z. B. für Instagram)','Startseiten aufgeräumt: Menü- und Crew-Buttons entfernt, Stats-Karte mit Mini-Ranking, größere „Zusammen“-Karte','„Ich komme mit“ übernimmt die Farbe des Original-Bausteins','Die Woche eines Freundes zeigt nur noch dessen Bausteine']],
    ['2.3.0','13.12.2026',['„Ich komme mit“: tippe in Crew- oder Freundes-Woche auf einen Baustein, um ihn in deine Woche zu übernehmen','Crew-Startseite: Fenster „Zusammen“ mit allen kommenden Terminen, die mindestens zwei Personen gemeinsam machen (mitgekommen, gleiches Training, gleiche Zeit oder gleicher Ort)']],
    ['2.2.1','08.12.2026',['Statistik: Trainings mit gleichem Namen werden zusammengefasst (egal welche Farbe oder Zeit), nach Häufigkeit sortiert, Restday ganz unten']],
@@ -537,6 +538,7 @@ const T = {
    ['Your data','Everything stays on your device. Back it up under ⚙︎ → Back up data. Always open the app from the home-screen icon, because Safari stores data separately.']
   ],
   changes:[
+   ['2.5.0','14.12.2026',['Rote Zahl am Reiter „Personal“: neue Nachrichten von Freunden und in Chats zu deinen Terminen','Rote Zahl am Reiter „Crew“: neue Nachrichten im Crew-Chat, auch von Crews, die gerade nicht aktiv sind']],
    ['2.4.0','13.12.2026',['Personal week: “Story” button shares your week as an image in the app’s look (e.g. for Instagram)','Home screens tidied: menu and crew buttons removed, stats card with mini ranking, larger “Together” card','“I’m in” keeps the colour of the original block','A friend’s week now shows only their blocks']],
    ['2.3.0','13.12.2026',['“I’m in”: tap a block in the crew or friend week to add it to your own week','Crew home: “Together” window with all upcoming sessions that at least two people do together (joined, same workout, same time or same place)']],
    ['2.2.1','08.12.2026',['Statistics: workouts with the same name are merged (any color or time), ranked by count, rest day at the bottom']],
@@ -843,7 +845,7 @@ function renderHome(){
     card = `<div class="next none" data-act="week"><span class="lbl">${t('next')}</span><span class="nm">${t('none')}</span><div class="when"><span>${t('noneHint')}</span></div></div>`;
   }
   const dateLine = L() === 'de' ? `${T.de.dayfull[(now.getDay()+6)%7]} · ${fmtDMY(now)}` : `${T.en.dayfull[(now.getDay()+6)%7]} · ${fmtDMY(now)}`;
-  const tab = S.settings.homeTab === 'c' ? 'c' : 'p', un = unreadChat(), frReq = FR.filter(f => f.status === 'pending' && !f.mine).length;
+  const tab = S.settings.homeTab === 'c' ? 'c' : 'p', un = Math.max(unreadChat(), crewChatUnread()), pu = fUnreadAll() + threadUnread(), frReq = FR.filter(f => f.status === 'pending' && !f.mine).length;
   const strk = weekStreak();
   const personal = `${friendStrip()}${card}
       <div class="tiles">
@@ -854,8 +856,8 @@ function renderHome(){
       <div class="stk${strk ? '' : ' z'}"><span class="fl">🔥</span><div><b>${strk ? t('h_streak', strk) : t('h_streakNone')}</b><small>${t('h_streakHint')}</small></div></div>
       ${statsCard()}
       <button class="primary wkb bot" data-act="week"><b>${t('personal')}</b><small>${t('thisWeek')} ${done}/${plan}</small></button>`;
-  $('#app').innerHTML = `<div class="top"><button class="ic mbtn" data-act="menu" aria-label="Menu" style="width:42px;height:42px;font-size:20px">☰${nbk(frReq + un + fUnreadAll())}</button><div class="ttl"><b>${t('athlete')}</b><span>${dateLine}</span></div><button class="ic av" data-act="profile" aria-label="${t('profile')}" style="width:42px;height:42px;font-size:16px">${esc(myInitial())}${nbk(frReq)}</button></div>
-    <div class="seg"><button class="p${tab === 'p' ? ' on' : ''}" data-act="hp">${t('h_tabP')}</button><button class="c${tab === 'c' ? ' on' : ''}" data-act="hc">${t('h_tabC')}${nbk(un, 'position:static;display:inline-block;margin-left:6px;vertical-align:middle')}</button></div>
+  $('#app').innerHTML = `<div class="top"><button class="ic mbtn" data-act="menu" aria-label="Menu" style="width:42px;height:42px;font-size:20px">☰${nbk(frReq + un + pu)}</button><div class="ttl"><b>${t('athlete')}</b><span>${dateLine}</span></div><button class="ic av" data-act="profile" aria-label="${t('profile')}" style="width:42px;height:42px;font-size:16px">${esc(myInitial())}${nbk(frReq)}</button></div>
+    <div class="seg"><button class="p${tab === 'p' ? ' on' : ''}" data-act="hp">${t('h_tabP')}${nbk(pu, 'position:static;display:inline-block;margin-left:6px;vertical-align:middle')}</button><button class="c${tab === 'c' ? ' on' : ''}" data-act="hc">${t('h_tabC')}${nbk(un, 'position:static;display:inline-block;margin-left:6px;vertical-align:middle')}</button></div>
     <div class="home ${tab}">${tab === 'p' ? personal : crewPage()}</div>`;
 }
 
@@ -1508,7 +1510,7 @@ async function leaveCrew(cr){
 }
 
 /* ---- Chat ---- */
-function chatStop(){ if (chatUnsub && chatFr){ (S.settings.seen = S.settings.seen || {})['f' + chatFr] = Date.now(); save(); if (page === 'home') setTimeout(render, 0); } else if (chatUnsub && chatThread === 'crew' && CREW){ (S.settings.seen = S.settings.seen || {})[CREW.id] = Date.now(); save(); if (page === 'home') setTimeout(render, 0); } if (chatUnsub){ try { chatUnsub(); } catch(e){} chatUnsub = null; } }
+function chatStop(){ if (chatUnsub && chatFr){ (S.settings.seen = S.settings.seen || {})['f' + chatFr] = Date.now(); save(); if (page === 'home') setTimeout(render, 0); } else if (chatUnsub && chatThread && chatThread.startsWith('a_')){ (S.settings.seen = S.settings.seen || {})['t_' + chatThread] = Date.now(); save(); if (page === 'home') setTimeout(render, 0); } else if (chatUnsub && chatThread === 'crew' && CREW){ (S.settings.seen = S.settings.seen || {})[CREW.id] = Date.now(); save(); if (page === 'home') setTimeout(render, 0); } if (chatUnsub){ try { chatUnsub(); } catch(e){} chatUnsub = null; } }
 let chatThread = 'crew', chatFr = null;
 const chatCol = () => chatFr ? FB.fs.collection(FB.db, 'friends', chatFr, 'messages') : FB.fs.collection(FB.db, 'crews', CREW.id, 'messages');
 function openChat(thread, title, back, loc, fr){
@@ -1550,13 +1552,13 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target
 /* ---- Startseiten-Panel ---- */
 async function crewRefresh(){
   if (FB && ME) await loadFriends();
-  if (!(FB && ME && CREWS.length)){ if (crewReady){ delete S.settings.cc; CLAST = null; CCHAT = []; CPLANS = []; homeChatSub(); if (page === 'home') render(); } return; }
+  if (!(FB && ME && CREWS.length)){ if (crewReady){ delete S.settings.cc; CLAST = null; CCHAT = []; CPLANS = []; homeChatSub(); crewUnreadSubs(); if (page === 'home') render(); } return; }
   const {fs, db} = FB;
   await Promise.all(CREWS.map(async cr => {
     try { const q = await fs.getDocs(fs.collection(db, 'crews', cr.id, 'plans')); CPALL[cr.id] = q.docs.map(d => Object.assign({uid: d.id}, d.data())); } catch(e){}
   }));
   setActive();
-  cacheCrew(); homeChatSub();
+  cacheCrew(); homeChatSub(); crewUnreadSubs();
   if (page === 'home' || page === 'cweek') render();
 }
 function upItems(list){
@@ -1590,6 +1592,31 @@ function homeChatSub(){
       cacheCrew(); if (page === 'home') render();
     }, e => console.log('snap err', e && e.code));
   } catch(e){}
+}
+let CRAW = {}, CRSUBS = {};
+function crewUnreadSubs(){
+  const ids = (FB && ME) ? CREWS.map(c => c.id) : [];
+  Object.keys(CRSUBS).forEach(id => { if (!ids.includes(id)){ try { CRSUBS[id](); } catch(e){} delete CRSUBS[id]; delete CRAW[id]; } });
+  if (!ids.length) return;
+  const {fs, db} = FB;
+  ids.forEach(id => { if (CRSUBS[id]) return;
+    try { CRSUBS[id] = fs.onSnapshot(fs.query(fs.collection(db, 'crews', id, 'messages'), fs.orderBy('ts', 'desc'), fs.limit(40)), snap => {
+      CRAW[id] = snap.docs.map(d => { const m = d.data({serverTimestamps: 'estimate'}); return {th: m.thread, uid: m.uid, t: (m.ts && m.ts.toMillis) ? m.ts.toMillis() : Date.now()}; });
+      if (page === 'home') render();
+    }, e => console.log('unr err', e && e.code)); } catch(e){} });
+}
+function crewChatUnread(){
+  if (!ME) return 0; const seenM = (S.settings.seen = S.settings.seen || {}); let n = 0, ch = false;
+  Object.keys(CRAW).forEach(id => { if (seenM[id] === undefined){ seenM[id] = Date.now(); ch = true; }
+    n += CRAW[id].filter(m => m.th === 'crew' && m.uid !== ME.uid && m.t > seenM[id]).length; });
+  if (ch) save(); return n;
+}
+function threadUnread(){
+  if (!ME) return 0; const seenM = (S.settings.seen = S.settings.seen || {});
+  if (seenM.tb === undefined){ seenM.tb = Date.now(); save(); }
+  const mine = new Set(); myEntries().forEach(e => { mine.add(thr(ME.uid, e)); if (e.jw) mine.add(thr(e.jw, e)); });
+  let n = 0; Object.keys(CRAW).forEach(id => { n += CRAW[id].filter(m => m.uid !== ME.uid && mine.has(m.th) && m.t > Math.max(seenM.tb, seenM['t_' + m.th] || 0)).length; });
+  return n;
 }
 function crewNames(){
   const arr = CREW ? (CPLANS || []) : ((S.settings.cc && S.settings.cc.plans) || []);
@@ -1764,7 +1791,7 @@ async function crewAct(a, el){
         if (!confirm(t('c_leaveQ'))) return;
         await leaveCrew(); S.settings.crewOn = CREWS.length > 0; save(); toast(t('c_left')); crewRefresh(); render(); return showCrew();
       case 'clogout':
-        await FB.au.signOut(FB.auth); ME = null; PROF = null; CREW = null; CREWS = []; FR = []; FRKEY = ''; friendChatSubs(); CPALL = {}; CPLANS = []; CLAST = null; CCHAT = []; delete S.settings.cc; homeChatSub(); S.settings.crewOn = false; save(); render(); return loginSheet();
+        await FB.au.signOut(FB.auth); ME = null; PROF = null; CREW = null; CREWS = []; FR = []; FRKEY = ''; friendChatSubs(); CPALL = {}; CPLANS = []; CLAST = null; CCHAT = []; delete S.settings.cc; homeChatSub(); crewUnreadSubs(); S.settings.crewOn = false; save(); render(); return loginSheet();
       case 'cdel': {
         if (!confirm(t('c_delQ'))) return;
         const {fs, db} = FB;
@@ -1773,7 +1800,7 @@ async function crewAct(a, el){
         try { await fs.deleteDoc(fs.doc(db, 'fplans', ME.uid)); } catch(e){}
         try { await fs.deleteDoc(fs.doc(db, 'users', ME.uid)); } catch(e){}
         await FB.au.deleteUser(FB.auth.currentUser);
-        ME = null; PROF = null; CREW = null; CREWS = []; FR = []; FRKEY = ''; friendChatSubs(); CPALL = {}; CPLANS = []; CLAST = null; CCHAT = []; delete S.settings.cc; homeChatSub(); S.settings.crewOn = false; save(); render();
+        ME = null; PROF = null; CREW = null; CREWS = []; FR = []; FRKEY = ''; friendChatSubs(); CPALL = {}; CPLANS = []; CLAST = null; CCHAT = []; delete S.settings.cc; homeChatSub(); crewUnreadSubs(); S.settings.crewOn = false; save(); render();
         toast(t('c_deleted')); return closeSheet(); }
     }
   } catch(e){ cerr(e); }
